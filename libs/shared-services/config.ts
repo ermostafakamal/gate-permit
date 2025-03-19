@@ -1,7 +1,7 @@
 const mailLiveURL = "https://gatex-be.schemaxtech.in/api/mailer";
 
 export const config = {
-    APP_DC: "http://10.40.244.94:2000/api",
+    APP_DC: "https://gatepermit-be.bgc-bd.com/api",
     // APP_DC: "http://localhost:3338/api",
     // APP_DC: "http://gpdc.seplcloud.com:3011/api",
     whatsapp_redirection_url: 'http://dev.schemaxtech.in/#',
