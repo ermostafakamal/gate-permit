@@ -243,6 +243,14 @@ const AddressGrid = () => {
             }),
         },
         {
+            title: "MobileNo",
+            dataIndex: "mobileNo",
+            width: '50',
+            onHeaderCell: () => ({
+                style: { backgroundColor: '#047595', color: 'white' },
+            }),
+        },
+        {
             title: 'Action',
             dataIndex: 'action',
             align: "center",

@@ -1,49 +1,45 @@
 import {
   Route,
-  HashRouter as Router,
   RouterProvider,
-  Routes,
-  createBrowserRouter,
   createHashRouter,
-  createRoutesFromElements,
+  createRoutesFromElements
 } from 'react-router-dom';
-import { ChildProtectionWrapper } from './common/protected-child-wrapper';
-import BasicLayout from './layout';
-import UserForm from './user/user-form';
-import UserFormGrid from './user/user-grid';
-import Login from './login/login';
-import EmployeeGrid from './master/employee-grid';
-import EmployeeForm from './master/employee-form';
-import SupplierForm from './master/suppliers/supplier-form';
-import AddressForm from './master/address/address-form';
-import SupplierGrid from './master/suppliers/supplier-grid';
-import WarehouseForm from './master/warehouse/warehouse-form';
-import WarehouseGrid from './master/warehouse/warehouse-grid';
-import AddressGrid from './master/address/address-grid';
-import ApprovedUserForm from './master/authorised/authorised-form';
-import ItemForm from './master/items/item-form';
-import ItemGrid from './master/items/item-grid';
-import DCForm from './dc/dc-form';
-import DCGrid from './dc/dc-grid';
-import DcDetailsView from './dc/dc-detail-view';
-import { DcEmailModel } from 'libs/shared-models';
-import { DcMail } from './dc/dc-mail';
-import DCReceived from './dc/dc-recived';
-import DcRejectMail from './dc/dc-mail-reject';
-import DCSecurity from './dc/dc-security';
-import SecurityHeadReport from './dc/security-head-report';
-import DcEmailDetailsView from './dc/email-detail-view';
-import ApproverGrid from './master/authorised/authorised-grid';
-import DCApprovalGrid from './dc/dc-approval-screen';
-import BuyerTeamForm from './master/buyerTeam/buyerTeam-form';
-import BuyerTeamGrid from './master/buyerTeam/buyerTeam-grid';
-import DCReturnableGrid from './dc/dc-returnable-grid';
-import newLogin from './login/newLogin';
-import NewLogin from './login/newLogin';
 import CustomProLayout from './basic-layout/custom-pro-layout';
 import { LoginComponent } from './common';
-import DCSecurityIn from './dc/dc-security-in';
+import { ChildProtectionWrapper } from './common/protected-child-wrapper';
 import Dashboard from './dashboard/dashboard';
+import DCApprovalGrid from './dc/dc-approval-screen';
+import DcDetailsView from './dc/dc-detail-view';
+import DCForm from './dc/dc-form';
+import DCGrid from './dc/dc-grid';
+import { DcMail } from './dc/dc-mail';
+import DcRejectMail from './dc/dc-mail-reject';
+import DCReceived from './dc/dc-recived';
+import DCReturnableGrid from './dc/dc-returnable-grid';
+import DCSecurity from './dc/dc-security';
+import DCSecurityIn from './dc/dc-security-in';
+import DcEmailDetailsView from './dc/email-detail-view';
+import SecurityHeadReport from './dc/security-head-report';
+import AddressForm from './master/address/address-form';
+import AddressGrid from './master/address/address-grid';
+import ApprovedUserForm from './master/authorised/authorised-form';
+import ApproverGrid from './master/authorised/authorised-grid';
+import BuyerTeamForm from './master/buyerTeam/buyerTeam-form';
+import BuyerTeamGrid from './master/buyerTeam/buyerTeam-grid';
+import EmployeeForm from './master/employee-form';
+import EmployeeGrid from './master/employee-grid';
+import ItemTypeForm from './master/item-type/item-type-form';
+import ItemTypeGrid from './master/item-type/item-type-grid';
+import ItemForm from './master/items/item-form';
+import ItemGrid from './master/items/item-grid';
+import SupplierForm from './master/suppliers/supplier-form';
+import SupplierGrid from './master/suppliers/supplier-grid';
+import UomForm from './master/uom/uom-form';
+import UomGrid from './master/uom/uom-grid';
+import WarehouseForm from './master/warehouse/warehouse-form';
+import WarehouseGrid from './master/warehouse/warehouse-grid';
+import UserForm from './user/user-form';
+import UserFormGrid from './user/user-grid';
 
 const AppRoutes = () => {
   const router = createHashRouter(
@@ -69,6 +65,18 @@ const AppRoutes = () => {
             isUpdate={false}
             closeForm={() => { }}
             updateDetails={(undefined) => { }} />} />
+             <Route path="/uom-form" element={<UomForm uomData={undefined}
+            isUpdate={false}
+            closeForm={() => { }}
+            updateDetails={(undefined) => { }}
+          />} />
+          <Route path="/uom-grid" element={<UomGrid />} />
+          <Route path="/itemType-form" element={<ItemTypeForm warehouseData={undefined}
+            isUpdate={false}
+            closeForm={() => { }}
+            updateDetails={(undefined) => { }}
+          />} />
+          <Route path="/itemType-grid" element={<ItemTypeGrid/>} />
           <Route path="/supplier-view" element={<SupplierGrid />} />
           <Route path="/address-form" element={<AddressForm addressData={undefined}
             isUpdate={false}
@@ -123,6 +131,7 @@ const AppRoutes = () => {
         <Route path="/dc-email/:id" element={<DcMail dcId={undefined} />} />
         <Route path="/dc-reject-mail/:id" element={<DcRejectMail dcId={undefined} />} />
         <Route path="/login" key="/login" element={<LoginComponent />} />
+       
       </Route>
     )
   );

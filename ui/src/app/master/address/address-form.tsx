@@ -1,11 +1,8 @@
-import { CreateAddressDto, CreateEmployeeDto } from 'libs/shared-models/src';
-import { AddressService, DepartmentService, DesignationService, EmployeeService, SupplierService, UnitService } from 'libs/shared-services/src';
-import { Button, Card, Col, DatePicker, Form, Input, Row, Select, message, theme } from 'antd';
-import TextArea from 'antd/es/input/TextArea';
-import moment from 'moment';
+import { Button, Card, Col, Form, Input, Row, Select, message, theme } from 'antd';
+import { CreateAddressDto } from 'libs/shared-models/src';
+import { AddressService, SupplierService, UnitService } from 'libs/shared-services/src';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { from } from 'rxjs';
 const { useToken } = theme;
 const { Option } = Select;
 
@@ -101,7 +98,7 @@ const AddressForm = (props: AddressFormProps) => {
     console.log(selectedAddressType)
     return (
         <Card title={<span style={{ color: 'white' }}>Add Address</span>}
-            style={{ textAlign: 'center' }} headStyle={{ backgroundColor: '#047595',color:'black', border: 0 }} extra={props.isUpdate == true ? "" : <Link to='/address-view' ><span style={{ color: 'white' }} ><Button className='panel_button' >Back </Button> </span></Link>} >
+            style={{ textAlign: 'center' }} headStyle={{ backgroundColor: '#047595', color: 'black', border: 0 }} extra={props.isUpdate == true ? "" : <Link to='/address-view' ><span style={{ color: 'white' }} ><Button className='panel_button' >Back </Button> </span></Link>} >
             <Form
                 form={form}
                 initialValues={props.addressData}
@@ -145,7 +142,7 @@ const AddressForm = (props: AddressFormProps) => {
                                                 {rec.unitName}
                                             </Select.Option>
                                         ))
-                                        : supplier.filter((v) =>  v.type == selectedAddressType)?.map((rec: any) => (
+                                        : supplier.filter((v) => v.type == selectedAddressType)?.map((rec: any) => (
                                             <Select.Option key={rec.supplierId} value={rec.supplierId}>
                                                 {rec.supplierName}
                                             </Select.Option>
@@ -167,7 +164,7 @@ const AddressForm = (props: AddressFormProps) => {
                             </Form.Item>
                         </Col>
                         <Col xs={24} sm={12} md={12} lg={12} xl={12}>
-                            <Form.Item name="Address Line 2" label="Address Line 1"
+                            <Form.Item name="lineOne" label="Address Line 1"
                                 rules={[
                                     { required: true },
                                 ]} style={{ width: '90%' }}>
@@ -183,7 +180,7 @@ const AddressForm = (props: AddressFormProps) => {
                             </Form.Item>
                         </Col>
                     </Row>
-                    <Row style={{ width: '100%' }}>
+                    <Row gutter={24}>
                         <Col xs={24} sm={12} md={12} lg={12} xl={12}>
                             <Form.Item name="city" label="City"
                                 rules={[
@@ -200,7 +197,7 @@ const AddressForm = (props: AddressFormProps) => {
                             </Form.Item>
                         </Col>
                     </Row>
-                    <Row style={{ width: '100%' }}>
+                    <Row gutter={24}>
                         <Col xs={24} sm={12} md={12} lg={12} xl={12}>
                             <Form.Item
                                 name="pinCode"
@@ -227,16 +224,28 @@ const AddressForm = (props: AddressFormProps) => {
                         </Col>
                     </Row>
 
+                    <Row gutter={24}>
+                        <Col xs={24} sm={12} md={12} lg={12} xl={12}>
 
+                            <Form.Item name="country" label="Country"
+                                rules={[
+                                    { required: true },
+                                ]}
+                            >
+                                <Input placeholder=" Enter country" />
+                            </Form.Item>
+                        </Col>
+                        <Col xs={24} sm={12} md={12} lg={12} xl={12}>
 
-                    <Form.Item name="country" label="Country"
-                        rules={[
-                            { required: true },
-                        ]}
-                    >
-                        <Input placeholder=" Enter country" />
-                    </Form.Item>
-
+                            <Form.Item name="mobileNo" label="MobileNo"
+                                rules={[
+                                    { required: true },
+                                ]}
+                            >
+                                <Input placeholder=" Enter MobileNo" />
+                            </Form.Item>
+                        </Col>
+                    </Row>
                     <Form.Item style={{ display: "none" }} name="createdUser"  >
                     </Form.Item>
                     <Button type="primary" disabled={disable} htmlType="submit">

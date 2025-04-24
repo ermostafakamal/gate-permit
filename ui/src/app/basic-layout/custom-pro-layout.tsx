@@ -178,7 +178,7 @@ const menuData = [
       // },
       {
         path: '/supplier-view',
-        name: 'Buyers',
+        name: 'Buyer/Supplier',
         icon: <ShoppingOutlined  />,
       },
       {
@@ -197,8 +197,18 @@ const menuData = [
         icon: <HomeOutlined  />,
       },
       {
+        path: '/itemType-grid',
+        name: 'ItemType',
+        icon: <antdIcons.ContainerOutlined  />,
+      },
+      {
+        path: '/uom-grid',
+        name: 'UOM',
+        icon: <SlidersOutlined  />,
+      },
+      {
         path: '/item-grid',
-        name: 'Items',
+        name: 'Item',
         icon: <ShoppingCartOutlined  />,
       },
       {

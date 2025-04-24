@@ -15,3 +15,5 @@ export * from './dc';
 export * from './enum/is-acceptable';
 export * from './buyer_team';
 export * from './notification';
+export * from './uom'
+export * from './item-type'

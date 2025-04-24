@@ -39,6 +39,7 @@ import {
   ItemService,
   SupplierService,
   UnitService,
+  UomService,
   WarehouseService,
 } from 'libs/shared-services';
 import React, { useEffect, useState } from 'react';
@@ -95,6 +96,8 @@ const DCForm = (props: DCFormProps) => {
   const [addVisible, setAddVisible] = useState(true);
   const [totalQty, setTotalQty] = useState(Number);
   const [isReturnable, setIsReturnable] = useState(false);
+  const [uomData,setUomData]=useState<any>([])
+  const uomService =new UomService()
 
   const toggleManualEntry = () => {
     setManualEntry(!manualEntry);
@@ -124,8 +127,19 @@ const DCForm = (props: DCFormProps) => {
   }, []);
   useEffect(() => {
     getGatePassData();
+    getAllUom()
   }, []);
 
+
+  const getAllUom =()=>{
+    uomService.getAllUom().then(res=>{
+      if(res){
+        setUomData(res.data)
+      }
+      
+    })
+
+  }
   const getGatePassData = () => {
     const unitValue = authdata?.unitId;
     const req = { unitId: unitValue };
@@ -395,26 +409,34 @@ const DCForm = (props: DCFormProps) => {
       },
     },
     {
-      title: 'Color',
-      dataIndex: 'color',
-      render: (text, record) => {
-        return <>{record.color ? record.color : '-'}</>;
+        title: 'ChallanaNo',
+        dataIndex: 'challanaNo',
+        render: (text, record) => {
+          return <>{record.challanaNo ? record.challanaNo : '-'}</>;
+        },
       },
-    },
-    {
-      title: 'Style',
-      dataIndex: 'style',
-      render: (text, record) => {
-        return <>{record.style ? record.style : '-'}</>;
-      },
-    },
-    {
-      title: 'Pieces',
-      dataIndex: 'pieces',
-      render: (text, record) => {
-        return <>{record.pieces ? record.pieces : '-'}</>;
-      },
-    },
+    // {
+    //   title: 'Color',
+    //   dataIndex: 'color',
+    //   render: (text, record) => {
+    //     return <>{record.color ? record.color : '-'}</>;
+    //   },
+    // },
+    // {
+    //   title: 'Style',
+    //   dataIndex: 'style',
+    //   render: (text, record) => {
+    //     return <>{record.style ? record.style : '-'}</>;
+    //   },
+    // },
+    // {
+    //   title: 'Pieces',
+    //   dataIndex: 'pieces',
+    //   render: (text, record) => {
+    //     return <>{record.pieces ? record.pieces : '-'}</>;
+    //   },
+    // },
+
     // {
     //     title: 'rate',
     //     dataIndex: 'rate',
@@ -896,7 +918,7 @@ const DCForm = (props: DCFormProps) => {
                             </Form.Item> */}
             </Col>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
-              <Form.Item
+              {/* <Form.Item
                 name="buyerTeam"
                 label="Users Buyer Team"
                 rules={
@@ -906,6 +928,20 @@ const DCForm = (props: DCFormProps) => {
                 }
               >
                 <Input disabled />
+              </Form.Item> */}
+               <Form.Item
+                name="weight"
+                label="Weight (KGS-Approximately)"
+                rules={[
+                  { required: true },
+                  {
+                    pattern: /^[0-9]+(\.[0-9]{1,2})?$/, // Regular expression to allow numbers with up to 2 decimal places
+                    message:
+                      'Please enter a valid numeric value with up to 2 decimal places.',
+                  },
+                ]}
+              >
+                <Input placeholder="Enter Weight" />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
@@ -960,7 +996,7 @@ const DCForm = (props: DCFormProps) => {
               </Form.Item>
             </Col>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
-              <Form.Item
+              {/* <Form.Item
                 name="weight"
                 label="Weight (KGS-Approximately)"
                 rules={[
@@ -973,7 +1009,7 @@ const DCForm = (props: DCFormProps) => {
                 ]}
               >
                 <Input placeholder="Enter Weight" />
-              </Form.Item>
+              </Form.Item> */}
             </Col>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}></Col>
           </Row>
@@ -1013,6 +1049,9 @@ const DCForm = (props: DCFormProps) => {
                   <Descriptions.Item label="Country">
                     {addressData[0]?.country}
                   </Descriptions.Item>
+                  <Descriptions.Item label="MobileNo">
+                    {addressData[0]?.mobileNo}
+                  </Descriptions.Item>
                 </Descriptions>
               </Card>
             </Col>
@@ -1050,6 +1089,9 @@ const DCForm = (props: DCFormProps) => {
                   </Descriptions.Item>
                   <Descriptions.Item label="Country">
                     {toAddressData[0]?.country}
+                  </Descriptions.Item>
+                  <Descriptions.Item label="MobileNo">
+                    {toAddressData[0]?.mobileNo}
                   </Descriptions.Item>
                 </Descriptions>
               </Card>
@@ -1132,7 +1174,15 @@ const DCForm = (props: DCFormProps) => {
                       label="UOM"
                       rules={[{ required: true, message: 'UOM is required' }]}
                     >
-                      <Input />
+                      {/* <Input /> */}
+                      <Select placeholder="Please Select Uom">
+                        {
+                          uomData?.map((rec)=>{
+                            return(
+                            <Option key={rec.uomId} value={rec.uomName}>{rec.uomName}</Option>)
+                          })
+                        }
+                      </Select>
                     </Form.Item>
                   </Col>
                   <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 2 }}>
@@ -1154,6 +1204,15 @@ const DCForm = (props: DCFormProps) => {
                     </Form.Item>
                   </Col>
                   <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
+                    <Form.Item
+                      name="challanaNo"
+                      label="ChallanaNo"
+                      rules={[{ required: true, message: 'Color' }]}
+                    >
+                      <Input />
+                    </Form.Item>
+                  </Col>
+                  {/* <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
                     <Form.Item
                       name="color"
                       label="Color"
@@ -1179,7 +1238,7 @@ const DCForm = (props: DCFormProps) => {
                     >
                       <Input />
                     </Form.Item>
-                  </Col>
+                  </Col> */}
                   {/* <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 2 }}>
                                             <Form.Item name='rate' label='Rate' rules={[
                                                 { required: true, message: 'Rate is required' },
@@ -1283,6 +1342,15 @@ const DCForm = (props: DCFormProps) => {
                   </Col>
                   <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
                     <Form.Item
+                      name="challanaNo"
+                      label="Challana No"
+                      rules={[{ required: true, message: 'Color' }]}
+                    >
+                      <Input />
+                    </Form.Item>
+                  </Col>
+                  {/* <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
+                    <Form.Item
                       name="color"
                       label="Color"
                       rules={[{ required: true, message: 'Color' }]}
@@ -1307,7 +1375,7 @@ const DCForm = (props: DCFormProps) => {
                     >
                       <Input />
                     </Form.Item>
-                  </Col>
+                  </Col> */}
                   {/* <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 2 }}>
                                             <Form.Item name='rate' label='Rate' rules={[
                                                 { required: true, message: 'Rate is required' },

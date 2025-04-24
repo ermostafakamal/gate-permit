@@ -29,6 +29,7 @@ export class AddressService {
 
 
   async createAddress(addressDto: CreateAddressDto, isUpdate: boolean): Promise<CommonResponse> {
+    console.log(addressDto,"===================")
     try {
       let previousValue
       const addressDtos: CreateAddressDto[] = [];
@@ -52,8 +53,10 @@ export class AddressService {
       //   }
       // }
       const convertedAddressEntity: AddressEntity = this.addressAdapter.convertDtoToEntity(addressDto, isUpdate);
+console.log(convertedAddressEntity,"aaaaaaaaaaaaaaaaaaa");
 
       const savedAddressEntity: AddressEntity = await this.addressRepo.save(convertedAddressEntity);
+      console.log(savedAddressEntity,"222222222222222")
       const savedHeadDto: CreateAddressDto = this.addressAdapter.convertEntityToDto(savedAddressEntity);
       addressDtos.push(savedAddressEntity)
       if (savedAddressEntity) {
@@ -72,7 +75,7 @@ export class AddressService {
 
     try {
 
-      const query = `SELECT a.address_id AS addressId,addresser, CASE WHEN addresser = 'unit' THEN u.unit_name WHEN addresser IN ('SUPPLIER', 'BUYER')  THEN s.supplier_name END AS addresserName, line_one AS lineOne, line_two AS lineTwo, city, dist, pin_code AS pinCode, state, country, a.created_at AS createdAt ,a.gst_no AS gstNo,a.cst_no AS cstNo , a.is_active AS isActive, a.addresser_name_id as addresserNameId
+      const query = `SELECT a.address_id AS addressId,addresser, CASE WHEN addresser = 'unit' THEN u.unit_name WHEN addresser IN ('SUPPLIER', 'BUYER')  THEN s.supplier_name END AS addresserName, line_one AS lineOne, line_two AS lineTwo, city, dist, pin_code AS pinCode, state, country,mobileNo, a.created_at AS createdAt ,a.gst_no AS gstNo,a.cst_no AS cstNo , a.is_active AS isActive, a.addresser_name_id as addresserNameId
       FROM shahi_address a
       LEFT JOIN shahi_units u ON u.id = a.addresser_name_id AND a.addresser = 'unit'
       LEFT JOIN shahi_suppliers s ON (s.supplier_id = a.addresser_name_id AND a.addresser IN ('SUPPLIER', 'BUYER')) `;
@@ -87,7 +90,7 @@ export class AddressService {
     try {
       const query = `SELECT a.address_id AS addressId,addresser, addresser_name_id,
       CASE WHEN addresser = 'unit' THEN u.unit_name END AS addresserName, line_one AS lineOne, line_two AS lineTwo, city, dist, pin_code AS pinCode,
-       state, country, a.created_at AS createdAt ,a.gst_no AS gstNo,a.cst_no AS cstNo , a.is_active AS isActive, a.addresser_name_id AS addresserNameId
+       state, country,mobileNo a.created_at AS createdAt ,a.gst_no AS gstNo,a.cst_no AS cstNo , a.is_active AS isActive, a.addresser_name_id AS addresserNameId
             FROM shahi_address a
             LEFT JOIN shahi_units u ON u.id = a.addresser_name_id AND a.addresser = 'unit'
             WHERE addresser = 'unit' AND a.addresser_name_id = ${req.unitId}`;
@@ -99,7 +102,7 @@ export class AddressService {
   }
   async getAllToAddressByUnit(req: ToAddressReq): Promise<CommonResponse> {
     try {
-      const query = `SELECT a.address_id AS addressId,addresser,a.addresser_name_id AS addresserNameId, CASE WHEN addresser = 'unit' THEN u.unit_name WHEN addresser = 'supplier' THEN s.supplier_name WHEN addresser = 'buyer' THEN b.supplier_name END AS addresserName, line_one AS lineOne, line_two AS lineTwo, city, dist, pin_code AS pinCode, state, country, a.created_at AS createdAt ,a.gst_no AS gstNo,a.cst_no AS cstNo , a.is_active AS isActive, a.addresser_name_id AS addresserNameId
+      const query = `SELECT a.address_id AS addressId,addresser,a.addresser_name_id AS addresserNameId, CASE WHEN addresser = 'unit' THEN u.unit_name WHEN addresser = 'supplier' THEN s.supplier_name WHEN addresser = 'buyer' THEN b.supplier_name END AS addresserName, line_one AS lineOne, line_two AS lineTwo, city, dist, pin_code AS pinCode, state, country,mobileNo, a.created_at AS createdAt ,a.gst_no AS gstNo,a.cst_no AS cstNo , a.is_active AS isActive, a.addresser_name_id AS addresserNameId
       FROM shahi_address a
       LEFT JOIN shahi_units u ON u.id = a.addresser_name_id AND a.addresser = 'unit'
       LEFT JOIN shahi_suppliers s ON s.supplier_id = a.addresser_name_id AND a.addresser = 'supplier'

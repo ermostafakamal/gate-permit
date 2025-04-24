@@ -154,29 +154,37 @@ export const DcDetailsView = (props: DcViewProps) => {
       hideOnSm: true,
     },
     {
-      title: 'Color',
-      key: 'Color',
-      dataIndex: 'color',
+      title: 'Challana No',
+      key: 'Challana No',
+      dataIndex: 'challanaNo',
       align: 'right',
       hideOnXs: true,
       hideOnSm: true,
     },
-    {
-      title: 'Style',
-      key: 'Style',
-      dataIndex: 'style',
-      align: 'right',
-      hideOnXs: true,
-      hideOnSm: true,
-    },
-    {
-      title: 'Pieces',
-      key: 'Pieces',
-      dataIndex: 'pieces',
-      align: 'right',
-      hideOnXs: true,
-      hideOnSm: true,
-    },
+    // {
+    //   title: 'Color',
+    //   key: 'Color',
+    //   dataIndex: 'color',
+    //   align: 'right',
+    //   hideOnXs: true,
+    //   hideOnSm: true,
+    // },
+    // {
+    //   title: 'Style',
+    //   key: 'Style',
+    //   dataIndex: 'style',
+    //   align: 'right',
+    //   hideOnXs: true,
+    //   hideOnSm: true,
+    // },
+    // {
+    //   title: 'Pieces',
+    //   key: 'Pieces',
+    //   dataIndex: 'pieces',
+    //   align: 'right',
+    //   hideOnXs: true,
+    //   hideOnSm: true,
+    // },
     // {
     //   title: 'Rate',
     //   key: 'Rate',
@@ -333,6 +341,7 @@ export const DcDetailsView = (props: DcViewProps) => {
                 <Descriptions.Item label="Dist">{addressData[0]?.dist}</Descriptions.Item>
                 <Descriptions.Item label="State">{addressData[0]?.state}</Descriptions.Item>
                 <Descriptions.Item label="Country">{addressData[0]?.country}</Descriptions.Item>
+                <Descriptions.Item label="MobileNo">{addressData[0]?.mobileNo}</Descriptions.Item>
               </Descriptions>
             </Card>
           </Col>
@@ -350,7 +359,9 @@ export const DcDetailsView = (props: DcViewProps) => {
                 <Descriptions.Item label="Pin code">{toAddressData[0]?.pinCode}</Descriptions.Item>
                 <Descriptions.Item label="Dist">{toAddressData[0]?.dist}</Descriptions.Item>
                 <Descriptions.Item label="State">{toAddressData[0]?.state}
-                </Descriptions.Item><Descriptions.Item label="Country">{toAddressData[0]?.country}</Descriptions.Item>
+                </Descriptions.Item>
+                <Descriptions.Item label="Country">{toAddressData[0]?.country}</Descriptions.Item>
+                <Descriptions.Item label="MobileNo">{toAddressData[0]?.mobileNo}</Descriptions.Item>
               </Descriptions>
             </Card>
           </Col>

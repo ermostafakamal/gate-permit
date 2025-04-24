@@ -16,9 +16,11 @@ import { DcModule } from './delivery-chalan/dc.module';
 import { DatabaseModule } from './app.datasourse-db-module';
 import { RoleModule } from './masters/role/role.module';
 import { BuyerTeamModule } from './masters/buyer_team/buyer_team.module';
+import { UomModule } from './masters/uom/uom.module';
+import { ItemTypeModule } from './masters/item-type/itemType.module';
 
 @Module({
-  imports: [DatabaseModule,DepartmentModule, EmployeeModule, UserModule, DesignationModule, UnitModule, SectionsEntity,WarehouseModule,SupplierModule,ItemModule,AddressModule,ApprovedUserModule,DcModule,RoleModule,BuyerTeamModule],
+  imports: [DatabaseModule,DepartmentModule, EmployeeModule, UserModule, DesignationModule, UnitModule, SectionsEntity,WarehouseModule,SupplierModule,ItemModule,AddressModule,ApprovedUserModule,DcModule,RoleModule,BuyerTeamModule,ItemTypeModule,UomModule],
   controllers: [AppController],
   providers: [AppService],
 })

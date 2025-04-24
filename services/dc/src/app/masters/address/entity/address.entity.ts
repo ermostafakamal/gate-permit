@@ -61,6 +61,10 @@ export class AddressEntity  {
         name: 'country',
     })
     country: string;
+    @Column('varchar', {
+        name: 'mobileNo',
+    })
+    mobileNo: string;
 
     @CreateDateColumn({
         name: "created_at",

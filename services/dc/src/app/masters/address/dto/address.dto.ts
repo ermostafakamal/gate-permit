@@ -38,6 +38,9 @@ export class CreateAddressDto {
     country:string;
 
     @ApiProperty()
+    mobileNo:string;
+
+    @ApiProperty()
     isActive: boolean;
 
     @ApiProperty()

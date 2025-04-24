@@ -20,6 +20,7 @@ export class AddressAdapter {
         address.pinCode = dto.pinCode;
         address.state = dto.state;
         address.country = dto.country;
+        address.mobileNo =dto.mobileNo
         address.createdUser = dto.createdUser
         address.isActive = dto.isActive == undefined ? true : dto.isActive;
         if (isUpdate) {
@@ -45,6 +46,7 @@ export class AddressAdapter {
         dto.pinCode = entity.pinCode;
         dto.state = entity.state;
         dto.country = entity.country;
+        dto.mobileNo =entity.mobileNo
         dto.createdUser = entity.createdUser
         dto.isActive = entity.isActive;
         dto.updatedUser = entity.updatedUser;
