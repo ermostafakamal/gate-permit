@@ -201,13 +201,13 @@ const AddressForm = (props: AddressFormProps) => {
                         <Col xs={24} sm={12} md={12} lg={12} xl={12}>
                             <Form.Item
                                 name="pinCode"
-                                label="Pin Code"
+                                label="Postal Code"
                                 rules={[
                                     { required: true, message: 'PinCode is required', },
-                                    {
-                                        pattern: /^[0-9]*$/,
-                                        message: `Don't Allow letters and Spaces`
-                                    }
+                                    // {
+                                    //     pattern: /^[0-9]*$/,
+                                    //     message: `Don't Allow letters and Spaces`
+                                    // }
                                 ]}
                                 style={{ width: '90%' }}>
                                 <Input />
