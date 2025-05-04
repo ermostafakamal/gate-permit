@@ -220,7 +220,7 @@ const AddressGrid = () => {
             }),
         },
         {
-            title: "Pin Code",
+            title: "Postal Code",
             dataIndex: "pinCode",
             onHeaderCell: () => ({
                 style: { backgroundColor: '#047595', color: 'white' },

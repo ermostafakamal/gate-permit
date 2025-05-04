@@ -114,8 +114,9 @@ const DCForm = (props: DCFormProps) => {
 };
 console.log(fileList,"fileList")
 
-  const toggleManualEntry = () => {
-    setManualEntry(!manualEntry);
+  
+  const toggleManualEntry = (value) => {
+    setManualEntry(value === 'manual');
     // Reset form values when switching between manual and automatic entry
     itemForm.resetFields();
   };
@@ -1099,7 +1100,7 @@ console.log(fileList,"fileList")
                   <Descriptions.Item label="City">
                     {addressData[0]?.city}
                   </Descriptions.Item>
-                  <Descriptions.Item label="Pin code">
+                  <Descriptions.Item label="Postal code">
                     {addressData[0]?.pinCode}
                   </Descriptions.Item>
                   <Descriptions.Item label="Dist">
@@ -1140,7 +1141,7 @@ console.log(fileList,"fileList")
                   <Descriptions.Item label="City">
                     {toAddressData[0]?.city}
                   </Descriptions.Item>
-                  <Descriptions.Item label="Pin code">
+                  <Descriptions.Item label="Postal code">
                     {toAddressData[0]?.pinCode}
                   </Descriptions.Item>
                   <Descriptions.Item label="Dist">
@@ -1194,11 +1195,13 @@ console.log(fileList,"fileList")
             <Row gutter={14} justify={'end'}>
               <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}
               >
-                <Button type="primary" onClick={toggleManualEntry}>
-                  {manualEntry
-                    ? 'Switch to Master Entry'
-                    : 'Switch to Manual Entry'}
-                </Button>
+              <Radio.Group
+  value={manualEntry ? 'manual' : 'master'}
+  onChange={(e) => toggleManualEntry(e.target.value)}
+>
+  <Radio.Button value="manual">Manual Entry</Radio.Button>
+  <Radio.Button value="master">Master Entry</Radio.Button>
+</Radio.Group>
               </Col>
             </Row>
             <Row gutter={14}>
