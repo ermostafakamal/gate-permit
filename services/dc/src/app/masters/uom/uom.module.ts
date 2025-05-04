@@ -5,10 +5,11 @@ import { UomAdapter } from "./dto/uom.adapter";
 import { UomEntityRepository } from "./repository/uom.repository";
 import { UomController } from "./uom.controller";
 import { UomService } from "./uom.service";
+import { UomEntity } from "./entity/uom.entity";
 
 @Module({
     imports: [TypeOrmModule.forFeature([
-      // UserEntity
+      UomEntity
     ])],
     controllers: [UomController],
     providers: [UomService,UomAdapter,UomEntityRepository,ApplicationExceptionHandler],

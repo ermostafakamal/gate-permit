@@ -1,7 +1,8 @@
 import {
   EditOutlined,
   LockOutlined,
-  MinusCircleOutlined
+  MinusCircleOutlined,
+  UploadOutlined
 } from '@ant-design/icons';
 import {
   Button,
@@ -19,6 +20,7 @@ import {
   Select,
   Tag,
   Tooltip,
+  Upload,
   message
 } from 'antd';
 import Table, { ColumnProps } from 'antd/es/table';
@@ -44,6 +46,8 @@ import {
 } from 'libs/shared-services';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import BGlogo from '../../../../ui/src/app/basic-layout/BGlogo.jpeg';
+
 const { Option } = Select;
 
 export interface DCFormProps {
@@ -96,8 +100,21 @@ const DCForm = (props: DCFormProps) => {
   const [addVisible, setAddVisible] = useState(true);
   const [totalQty, setTotalQty] = useState(Number);
   const [isReturnable, setIsReturnable] = useState(false);
-  const [uomData,setUomData]=useState<any>([])
-  const uomService =new UomService()
+  const [uomData, setUomData] = useState<any>([])
+  const uomService = new UomService()
+  const [fileList, setFileList] = useState<any[]>([]);
+  
+  const handleRemove = (file) => {
+    setFileList((prevList) => prevList.filter((item) => item.uid !== file.uid));
+  };
+  const handleUploadChange = (info: any) => {
+    if (info.fileList.length > 0) {
+        setFileList(info.fileList);
+    }
+};
+console.log(fileList,"fileList")
+
+  
   const toggleManualEntry = (value) => {
     setManualEntry(value === 'manual');
     // Reset form values when switching between manual and automatic entry
@@ -130,12 +147,12 @@ const DCForm = (props: DCFormProps) => {
   }, []);
 
 
-  const getAllUom =()=>{
-    uomService.getAllUom().then(res=>{
-      if(res){
+  const getAllUom = () => {
+    uomService.getAllUom().then(res => {
+      if (res) {
         setUomData(res.data)
       }
-      
+
     })
 
   }
@@ -407,45 +424,8 @@ const DCForm = (props: DCFormProps) => {
         return <>{record.poNumber ? record.poNumber : '-'}</>;
       },
     },
-    {
-        title: 'ChallanaNo',
-        dataIndex: 'challanaNo',
-        render: (text, record) => {
-          return <>{record.challanaNo ? record.challanaNo : '-'}</>;
-        },
-      },
-    // {
-    //   title: 'Color',
-    //   dataIndex: 'color',
-    //   render: (text, record) => {
-    //     return <>{record.color ? record.color : '-'}</>;
-    //   },
-    // },
-    // {
-    //   title: 'Style',
-    //   dataIndex: 'style',
-    //   render: (text, record) => {
-    //     return <>{record.style ? record.style : '-'}</>;
-    //   },
-    // },
-    // {
-    //   title: 'Pieces',
-    //   dataIndex: 'pieces',
-    //   render: (text, record) => {
-    //     return <>{record.pieces ? record.pieces : '-'}</>;
-    //   },
-    // },
-
-    // {
-    //     title: 'rate',
-    //     dataIndex: 'rate',
-
-    // },
-
-    // {
-    //     title: 'Amount',
-    //     dataIndex: 'amount'
-    // },
+   
+    
 
     {
       title: 'Action',
@@ -611,14 +591,31 @@ const DCForm = (props: DCFormProps) => {
             form.getFieldValue('toDepartmentId'),
             form.getFieldValue('buyerTeam'),
             form.getFieldValue('dcType'),
-            form.getFieldValue('expectedReturnDate')
+            form.getFieldValue('expectedReturnDate'),
+            form.getFieldValue('challanaNo'),
+            form.getFieldValue('expectedArrivalDate'),
+            form.getFieldValue('receiversCellNo'),
+            
           );
-          console.log(req, 'reqq');
           dcService.createDc(req).then((res) => {
             if (res.status) {
+              if (fileList.length > 0) {
+                const formData = new FormData();
+               
+                formData.append('id', res.data.dcId);
+                fileList.forEach((file) => {
+                    formData.append('file', file.originFileObj);
+                });
+                dcService.imageUpload(formData).then((res) => {
+                    if (res.status) {
+                        message.success(res.internalMessage)
+                    }
+                })
+            }
               navigate('/dc-view');
               message.success(res.internalMessage);
               getGatePassData();
+              
             } else {
               message.error(res.internalMessage);
             }
@@ -645,16 +642,39 @@ const DCForm = (props: DCFormProps) => {
 
   return (
     <>
-      <Card
-        title={<span style={{ color: 'white' }}><LockOutlined style={{ fontSize: '24px', color: 'white', marginRight: '8px' }} />DC Form</span>}
-        style={{ textAlign: 'center' }}
-        headStyle={{ backgroundColor: '#047595', color: 'black', border: 0 }}
-        extra={
-          <span>
-            <Button onClick={() => navigate('/dc-view')}>Back</Button>
-          </span>
-        }
-      >
+    <Card
+  title={
+    <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+      <span style={{ color: 'white', flex: 1, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <LockOutlined style={{ fontSize: '24px', color: 'white', marginRight: '8px' }} />
+        Gate Pass Form
+      </span>
+      
+    
+  
+      <img
+        src={BGlogo}
+        alt="Logo"
+        style={{
+          width: 'auto',       // Keeps the aspect ratio
+          height: '100px',      // Ensures consistent height for the logo
+          marginLeft: 'auto',  // Pushes the image to the far right
+        }}
+      />
+      <span>
+      <Button onClick={() => navigate('/dc-view')}>Back</Button>
+    </span>
+    </div>
+  }
+  style={{ textAlign: 'center' }}
+  headStyle={{ 
+    backgroundColor: '#047595', 
+    color: 'black',
+     border: 0 }}
+ 
+>
+
+
         <Form
           form={form}
           layout="vertical"
@@ -675,12 +695,12 @@ const DCForm = (props: DCFormProps) => {
               ></Form.Item>
               <Form.Item
                 name="dcType"
-                label="DC Type"
-                rules={[{ required: true, message: 'Please Select DC Type' }]}
+                label="Gate Pass Type"
+                rules={[{ required: true, message: 'Please Select Gate Pass Type' }]}
               >
                 <Select
                   showSearch
-                  placeholder="Select DC Type"
+                  placeholder="Select Gate Pass Type"
                   // optionFilterProp="children"
                   allowClear
                   onChange={handleDCTypeChange}
@@ -691,7 +711,7 @@ const DCForm = (props: DCFormProps) => {
               </Form.Item>
             </Col>
             {isReturnable && (
-              <Col xs={24} sm={24} md={8} lg={8} xl={8}>
+              <Col xs={24} sm={12} md={8} lg={8} xl={8}>
                 <Form.Item
                   name="expectedReturnDate"
                   label="Expected Return Date"
@@ -706,6 +726,30 @@ const DCForm = (props: DCFormProps) => {
                 </Form.Item>
               </Col>
             )}
+            {!isReturnable && (
+              <Col xs={24} sm={12} md={8} lg={8} xl={8}>
+                <Form.Item
+                  name="expectedArrivalDate"
+                  label="Expected Arrival Date"
+                  rules={[{ required: true, message: 'Please select the expected Arrival date' }]}
+                >
+                  <DatePicker
+                    format="YYYY-MM-DD"
+                    disabledDate={disabledDate} // Disable past dates
+                    placeholder="Select Arrival Date"
+                    style={{ width: '100%' }}
+                  />
+                </Form.Item>
+              </Col>
+            )}
+            <Col xs={24} sm={12} md={8} lg={8} xl={8}></Col></Row>
+          <Row><Col xs={24} sm={12} md={8} lg={8} xl={8}><h3 style={{ color: '#6b54bf', fontSize: '15px', textAlign: 'left' }}>Sender Details</h3></Col>
+            <Col xs={24} sm={12} md={8} lg={8} xl={8}></Col>
+            <Col xs={24} sm={12} md={8} lg={8} xl={8}></Col>
+          </Row>
+
+          <Row gutter={24}>
+
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
               <Form.Item
                 name="fromUnitId"
@@ -765,7 +809,7 @@ const DCForm = (props: DCFormProps) => {
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
               <Form.Item
                 name="warehouseId"
-                label="Warehouse"
+                label="From Storage Location /Warehouse"
                 rules={[{ required: true }]}
               >
                 <Select
@@ -785,12 +829,21 @@ const DCForm = (props: DCFormProps) => {
                 </Select>
               </Form.Item>
             </Col>
-            <Col xs={24} sm={12} md={8} lg={8} xl={8}>
+          </Row>
+
+          <Row gutter={24} align="middle">
+            <Col xs={24} sm={12} md={8} lg={8} xl={12}>
+              <h3 style={{ color: '#6b54bf', fontSize: '15px', textAlign: 'left' }}>Receiver Details</h3>
+            </Col>
+            <Col xs={24} sm={12} md={16} lg={16} xl={3}>
+              <h4 style={{ color: '#6b54bf', fontSize: '14px', textAlign: 'right' }}>Receivers Type</h4>
+            </Col>
+            <Col xs={24} sm={12} md={16} lg={16} xl={9}>
               <Form.Item
                 name="toAddresser"
                 initialValue={radioValue}
-                label="Unit / Buyer /Supplier"
-                rules={[{ required: true }]}
+                rules={[{ required: true, message: 'Please select a receiver type!' }]}
+                style={{ marginRight: '220px', marginTop: '20px' }}
               >
                 <Radio.Group
                   onChange={radioOnChange}
@@ -803,6 +856,9 @@ const DCForm = (props: DCFormProps) => {
                 </Radio.Group>
               </Form.Item>
             </Col>
+          </Row>
+
+          <Row gutter={24}>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
               <Form.Item
                 name="addresserNameId"
@@ -874,31 +930,27 @@ const DCForm = (props: DCFormProps) => {
                 <Col xs={24} sm={12} md={8} lg={8} xl={8}>
                   <Form.Item
                     name="attentionPerson"
-                    label="Receiver"
+                    label="Receiver Name"
                   >
-                    {/* <Select
-                                            showSearch
-                                            placeholder="Select Received Person"
-                                            optionFilterProp="children"
-                                            allowClear
 
-                                        > */}
-                    {/* {toEmployee?.map(app => (
-                                                <Option key={app.employeeId} value={app.employeeId}>
-                                                    {app.employeeName}
-                                                </Option>
-                                            ))} */}
                     <Input />
                     {/* </Select> */}
                   </Form.Item>
                 </Col>
               </>
             )}
+          </Row>
 
-            {/* <Form.Item name="vehicleNo" label="Vehicle Number">
-                                <Input placeholder="Enter Vehicle Number" />
-                            </Form.Item> */}
+          <Row>
+            <Col xs={24} sm={12} md={8} lg={8} xl={8}>
 
+              <Form.Item name="receiversCellNo" label="Receiver's Cell No ">
+                <Input placeholder="Enter Receiver CellNo" />
+              </Form.Item></Col>
+            <Col xs={24} sm={12} md={8} lg={8} xl={8}></Col>
+            <Col xs={24} sm={12} md={8} lg={8} xl={8}></Col>
+          </Row>
+          <Row gutter={12}>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
               {/* <Form.Item name="returnable" initialValue={returnaValue} label="Returnable" rules={[
                                 { required: false },
@@ -928,7 +980,7 @@ const DCForm = (props: DCFormProps) => {
               >
                 <Input disabled />
               </Form.Item> */}
-               <Form.Item
+              <Form.Item
                 name="weight"
                 label="Weight (KGS-Approximately)"
                 rules={[
@@ -966,6 +1018,9 @@ const DCForm = (props: DCFormProps) => {
                 </Select>
               </Form.Item>
             </Col>
+
+          </Row>
+          <Row gutter={24}>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
               <Form.Item
                 name="requestedBy"
@@ -987,6 +1042,15 @@ const DCForm = (props: DCFormProps) => {
                     );
                   })}
                 </Select>
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12} md={8} lg={8} xl={8}>
+              <Form.Item
+                name="challanaNo"
+                label="Challana No"
+                rules={[{ required: true, message: 'Color' }]}
+              >
+                <Input />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}>
@@ -1099,14 +1163,36 @@ const DCForm = (props: DCFormProps) => {
         </Form>
         <br />
         <Card>
+          <Row>
+          <Col xs={24} sm={12} md={8} lg={6} xl={6}>
+                        <Form.Item label="File Upload" name="image">
+                            <Upload
+                                listType="picture"
+                                fileList={fileList}
+                                onChange={handleUploadChange}
+                                onRemove={handleRemove}
+                                customRequest={({ file, onSuccess }) => {
+                                    if (onSuccess) {
+                                        setTimeout(() => onSuccess("ok"), 0);
+                                    }
+                                }}
+                            >
+                                <Button icon={<UploadOutlined />}>Upload</Button>
+                            </Upload>
+                        </Form.Item>
+                    </Col>
+
+          </Row>
+        </Card>
+        <Card>
           <Form layout="vertical" onFinish={onItemAdd} form={itemForm}>
             {' '}
             <h1
               style={{ color: '#6b54bf', fontSize: '15px', textAlign: 'left' }}
             >
-              ITEM DETAILS
+              Item Details
             </h1>
-            <Row gutter={14}>
+            <Row gutter={14} justify={'end'}>
               <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}
               >
               <Radio.Group
@@ -1175,15 +1261,15 @@ const DCForm = (props: DCFormProps) => {
                       label="UOM"
                       rules={[{ required: true, message: 'UOM is required' }]}
                     >
-                      {/* <Input /> */}
-                      <Select placeholder="Please Select Uom">
+                      <Input />
+                      {/* <Select placeholder="Please Select Uom">
                         {
-                          uomData?.map((rec)=>{
-                            return(
-                            <Option key={rec.uomId} value={rec.uomName}>{rec.uomName}</Option>)
+                          uomData?.map((rec) => {
+                            return (
+                              <Option key={rec.uomId} value={rec.uomName}>{rec.uomName}</Option>)
                           })
                         }
-                      </Select>
+                      </Select> */}
                     </Form.Item>
                   </Col>
                   <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 2 }}>
@@ -1204,15 +1290,7 @@ const DCForm = (props: DCFormProps) => {
                       <Input />
                     </Form.Item>
                   </Col>
-                  <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
-                    <Form.Item
-                      name="challanaNo"
-                      label="ChallanaNo"
-                      rules={[{ required: true, message: 'Color' }]}
-                    >
-                      <Input />
-                    </Form.Item>
-                  </Col>
+                  
                   {/* <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
                     <Form.Item
                       name="color"
@@ -1341,15 +1419,7 @@ const DCForm = (props: DCFormProps) => {
                       <Input />
                     </Form.Item>
                   </Col>
-                  <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
-                    <Form.Item
-                      name="challanaNo"
-                      label="Challana No"
-                      rules={[{ required: true, message: 'Color' }]}
-                    >
-                      <Input />
-                    </Form.Item>
-                  </Col>
+                 
                   {/* <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
                     <Form.Item
                       name="color"

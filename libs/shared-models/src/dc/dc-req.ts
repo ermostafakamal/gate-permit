@@ -28,7 +28,17 @@ export class DcReq{
     buyerTeam?:string;
     dcType?:string;
     expectedReturnDate?:string;
-    constructor(fromUnitId :number, warehouseId:number, departmentId:number, poNo:string ,modeOfTransport:string, toAddresser:string, addresserNameId:number, weight:string, vehicleNo:string, returnable:string, purpose:string, value:string, status:StatusEnum ,requestedBy:number ,remarks:string,createdUser:string, dcItemDetails:ItemsReq[],updatedUser?:string,isAssignable?:AcceptableEnum,assignBy?:number,attentionPerson?:string,toDepartmentId?:number,buyerTeam?:string , dcType?:string,expectedReturnDate?:string
+    challanaNo?: string;
+    expectedArrivalDate?: any;
+    receiversCellNo?: string
+    filePath?: string;
+    fileName?: string;
+    originalName?: string
+
+    constructor(fromUnitId :number, warehouseId:number, departmentId:number, poNo:string ,modeOfTransport:string, toAddresser:string, addresserNameId:number, weight:string, vehicleNo:string, returnable:string, purpose:string, value:string, status:StatusEnum ,requestedBy:number ,remarks:string,createdUser:string, dcItemDetails:ItemsReq[],updatedUser?:string,isAssignable?:AcceptableEnum,assignBy?:number,attentionPerson?:string,toDepartmentId?:number,buyerTeam?:string , dcType?:string,expectedReturnDate?:string ,challanaNo?: string,
+        expectedArrivalDate?: any,receiversCellNo?: string,filePath?: string,
+        fileName?: string,
+        originalName?: string
 
     ){
         this.fromUnitId = fromUnitId;
@@ -56,5 +66,12 @@ export class DcReq{
         this.buyerTeam = buyerTeam;
         this.dcType = dcType;
         this.expectedReturnDate = expectedReturnDate;
+        this.challanaNo =challanaNo
+        this.expectedArrivalDate =expectedArrivalDate
+        this.challanaNo = challanaNo
+        this.receiversCellNo =receiversCellNo
+        this.filePath =filePath
+        this.fileName =fileName
+        this.originalName =originalName
     }
 }

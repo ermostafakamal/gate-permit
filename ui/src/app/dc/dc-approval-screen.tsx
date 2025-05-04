@@ -331,7 +331,7 @@ const DCApprovalGrid = () => {
             render: (text, object, index) => (page - 1) * 10 + (index + 1)
         },
         {
-            title: "DC Number",
+            title: "Gate Pass No",
             dataIndex: "dcNumber",
             onHeaderCell: () => ({
                 style: { backgroundColor: '#047595', color: 'white' },
@@ -339,7 +339,7 @@ const DCApprovalGrid = () => {
             ...getColumnSearchProps('dcNumber')
         },
         {
-            title: "DC Type",
+            title: "Gate Pass Type",
             dataIndex: "dcType",
             onHeaderCell: () => ({
                 style: { backgroundColor: '#047595', color: 'white' },

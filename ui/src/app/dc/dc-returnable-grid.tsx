@@ -310,7 +310,7 @@ const DCReturnableGrid = () => {
             render: (text, object, index) => (page - 1) * 10 + (index + 1)
         },
         {
-            title: "DC Number",
+            title: "GatePass No",
             dataIndex: "dcNumber",
             width : 120,
             onHeaderCell: () => ({
@@ -319,7 +319,7 @@ const DCReturnableGrid = () => {
             ...getColumnSearchProps('dcNumber')
         },
         {
-            title: "DC Type",
+            title: "GatePass Type",
             dataIndex: "dcType",
             onHeaderCell: () => ({
                 style: { backgroundColor: '#047595', color: 'white' },

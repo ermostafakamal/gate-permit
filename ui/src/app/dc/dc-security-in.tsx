@@ -217,7 +217,7 @@ const DCSecurityIn = () => {
       render: (text, object, index) => (page - 1) * 10 + (index + 1),
     },
     {
-      title: 'DC Number',
+      title: 'Gate Pass No',
       dataIndex: 'dcNumber',
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -225,7 +225,7 @@ const DCSecurityIn = () => {
       ...getColumnSearchProps('dcNumber'),
     },
     {
-      title: "DC Type",
+      title: "Gate Pass Type",
       dataIndex: "dcType",
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -261,7 +261,7 @@ const DCSecurityIn = () => {
       }),
     },
     {
-      title: 'DC Approved By',
+      title: 'GatePass Approved By',
       dataIndex: 'acceptedUser',
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -424,7 +424,7 @@ const DCSecurityIn = () => {
       render: (text, object, index) => (page - 1) * 10 + (index + 1),
     },
     {
-      title: 'DC Number',
+      title: 'Gate Pass No',
       dataIndex: 'dcNumber',
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -432,7 +432,7 @@ const DCSecurityIn = () => {
       ...getColumnSearchProps('dcNumber'),
     },
     {
-      title: "DC Type",
+      title: "Gate Pass Type",
       dataIndex: "dcType",
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -670,7 +670,7 @@ const DCSecurityIn = () => {
             scroll={{ x: 1400, y: 400 }}
           />
         </TabPane>
-        <TabPane tab={<><span><CheckCircleOutlined style={{fontSize: '20px', color: '#016582', marginRight: 8 }} />Approved DCs</span></>} key="1">
+        <TabPane tab={<><span><CheckCircleOutlined style={{fontSize: '20px', color: '#016582', marginRight: 8 }} />Approved GatePass's</span></>} key="1">
           <Table
             columns={completedColumns}
             dataSource={responseData.filter(

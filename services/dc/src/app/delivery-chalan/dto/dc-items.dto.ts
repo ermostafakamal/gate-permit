@@ -37,9 +37,10 @@ export class DcItemsDto {
     updatedAt?: Date;
     @ApiProperty()
     updatedUser?: string | null;
-    @ApiProperty()
-    challanaNo?: string;
-    constructor(dcItemId: number, itemCode: string, itemName: string, description: string, itemType: string, uom: string, qty: number, rate: number, amount: string, poNumber: string, color: string, style: string, pieces: string, isActive?: boolean, createdAt?: Date, createdUser?: string | null, updatedAt?: Date, updatedUser?: string | null,challanaNo?: string,
+    // @ApiProperty()
+    // challanaNo?: string;
+    constructor(dcItemId: number, itemCode: string, itemName: string, description: string, itemType: string, uom: string, qty: number, rate: number, amount: string, poNumber: string, color: string, style: string, pieces: string, isActive?: boolean, createdAt?: Date, createdUser?: string | null, updatedAt?: Date, updatedUser?: string | null,
+        //challanaNo?: string,
     ) {
         this.dcItemId = dcItemId
         this.itemCode = itemCode
@@ -59,7 +60,7 @@ export class DcItemsDto {
         this.createdUser = createdUser
         this.updatedAt = updatedAt
         this.updatedUser = updatedUser
-        this.challanaNo =challanaNo
+        //this.challanaNo =challanaNo
     }
 
 }

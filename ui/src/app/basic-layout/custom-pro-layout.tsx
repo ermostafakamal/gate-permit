@@ -1,41 +1,21 @@
 import * as antdIcons from '@ant-design/icons';
-import Icon, {
-  AppstoreAddOutlined,
-  AppstoreOutlined,
+import {
   AuditOutlined,
   BarChartOutlined,
-  CalendarOutlined,
   CheckCircleOutlined,
   CreditCardOutlined,
-  DeleteOutlined,
-  DollarOutlined,
-  EditOutlined,
   EnvironmentOutlined,
-  FileSearchOutlined,
-  FileSyncOutlined,
   FileTextOutlined,
-  FontColorsOutlined,
-  FormOutlined,
-  HistoryOutlined,
   HomeOutlined,
   InboxOutlined,
   LayoutOutlined,
   LogoutOutlined,
-  PicCenterOutlined,
-  PieChartOutlined,
-  ProfileOutlined,
-  PullRequestOutlined,
-  RadiusSettingOutlined,
   SafetyOutlined,
   SecurityScanOutlined,
-  SettingOutlined,
   ShoppingCartOutlined,
   ShoppingOutlined,
   SlidersOutlined,
-  SmileOutlined,
-  SolutionOutlined,
   TeamOutlined,
-  TranslationOutlined,
   UndoOutlined,
   UserOutlined
 } from '@ant-design/icons';
@@ -50,18 +30,15 @@ import { Content } from 'antd/es/layout/layout';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { Link, Outlet, Route, useNavigate } from 'react-router-dom';
-import { logout, useIAMClientState } from '../common/iam-client-react';
-import { IconType } from '../common/iam-client-react/constants/icon-type';
-import { MenuItem, treeRouter } from '../common/utils';
+import Asset from '../../app/common/iam-client-react/login-component/images/gate permitAsset 740.png';
+import { useIAMClientState } from '../common/iam-client-react';
 import { HeaderFullscreen, NotificationComponent, OnlineStatus } from '../components/common';
 import { components } from './all-components';
-import Asset from '../../app/common/iam-client-react/login-component/images/gatex-white.png';
 import userIcon from './user.jpg';
 
 
-import { svgIcons } from './all-svg-icons';
+import { faGraduationCap } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGraduationCap, faScrewdriverWrench, faUsersGear } from '@fortawesome/free-solid-svg-icons';
 
 const { useToken } = theme;
 /* eslint-disable-next-line */

@@ -18,9 +18,22 @@ import { RoleModule } from './masters/role/role.module';
 import { BuyerTeamModule } from './masters/buyer_team/buyer_team.module';
 import { UomModule } from './masters/uom/uom.module';
 import { ItemTypeModule } from './masters/item-type/itemType.module';
-
+import { join } from 'path';
+import { ServeStaticModule } from '@nestjs/serve-static';
 @Module({
-  imports: [DatabaseModule,DepartmentModule, EmployeeModule, UserModule, DesignationModule, UnitModule, SectionsEntity,WarehouseModule,SupplierModule,ItemModule,AddressModule,ApprovedUserModule,DcModule,RoleModule,BuyerTeamModule,ItemTypeModule,UomModule],
+  imports: [
+
+      ServeStaticModule.forRoot({
+        rootPath: join(__dirname,'../../../','upload-files'),
+        serveRoot: '/upload-files',
+        serveStaticOptions: {
+          redirect: false,
+          index: false,
+        },
+      }),
+    DatabaseModule,DepartmentModule, EmployeeModule, UserModule, DesignationModule, UnitModule, SectionsEntity,WarehouseModule,SupplierModule,ItemModule,AddressModule,ApprovedUserModule,DcModule,RoleModule,BuyerTeamModule,ItemTypeModule,UomModule,
+
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
