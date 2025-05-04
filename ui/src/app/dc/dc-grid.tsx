@@ -1,51 +1,46 @@
 import {
-  CheckCircleOutlined,
   CheckOutlined,
-  ContainerOutlined,
-  CreditCardOutlined,
-  EditOutlined,
-  ExclamationCircleOutlined,
   EyeOutlined,
-  FileDoneOutlined,
   FileProtectOutlined,
   FilterOutlined,
   IdcardOutlined,
-  KeyOutlined,
   LockOutlined,
   MoreOutlined,
-  RedEnvelopeOutlined,
   RightOutlined,
-  RightSquareOutlined,
-  SafetyCertificateOutlined,
-  ScanOutlined,
-  SearchOutlined,
-  UnorderedListOutlined,
-  WalletOutlined,
+  SearchOutlined
 } from '@ant-design/icons';
 import {
-  Modal,
-  Table,
-  Input,
-  Form,
-  Popconfirm,
-  Card,
-  Row,
+  Badge,
   Button,
+  Card,
   Col,
-  Tooltip,
-  message,
-  Switch,
-  Divider,
-  Drawer,
-  Select,
   Descriptions,
+  Drawer,
+  Dropdown,
+  Form,
+  Input,
+  Menu,
   Radio,
+  Row,
+  Select,
+  Table,
   Tabs,
   Tag,
-  Menu,
-  Dropdown,
-  Badge,
+  Tooltip,
+  message
 } from 'antd';
+import TextArea from 'antd/es/input/TextArea';
+import {
+  AcceptableEnum,
+  ApprovalIdReq,
+  AssignReq,
+  CreateAddressDto,
+  DcEmailModel,
+  DcIdReq,
+  StatusEnum,
+  ToAddressReq,
+  UnitReq
+} from 'libs/shared-models';
 import {
   AddressService,
   ApprovalUserService,
@@ -53,28 +48,10 @@ import {
   DepartmentService,
   EmailService,
 } from 'libs/shared-services';
-import React, { useRef } from 'react';
-import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import Highlighter from 'react-highlight-words';
-import {
-  AcceptReq,
-  AcceptableEnum,
-  ApprovalIdReq,
-  AssignReq,
-  CreateAddressDto,
-  DcEmailModel,
-  DcIdReq,
-  DcReq,
-  StatusEnum,
-  ToAddressReq,
-  UnitReq,
-} from 'libs/shared-models';
-import DCForm from './dc-form';
 import moment from 'moment';
-import TextArea from 'antd/es/input/TextArea';
-import DescriptionsItem from 'antd/es/descriptions/Item';
-import TabPane from 'antd/es/tabs/TabPane';
+import React, { useEffect, useRef, useState } from 'react';
+import Highlighter from 'react-highlight-words';
+import { Link, useNavigate } from 'react-router-dom';
 const { Option } = Select;
 
 const DCGrid = () => {
@@ -134,41 +111,41 @@ const DCGrid = () => {
   useEffect(() => {
     setFilteredData(responseData);
     setFilteredData1(toData); // Set initial data
-  }, [responseData,toData]);
+  }, [responseData, toData]);
 
   const handleFilterChange = (key: string, value: any) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
   };
 
-//   const applyFilters = () => {
-//     // If no filters are applied, show all data
-//     if (!filters.dcType && !filters.status) {
-//       setFilteredData(responseData);
-//       setAppliedFiltersCount(0);
-//       setDrawerFilterVisible(false);
-//       return;
-//     }
-  
-//     // Apply filters
-//     let filtered = [...responseData];
-  
-//     if (filters.dcType) {
-//       filtered = filtered.filter((item) => item.dcType === filters.dcType);
-//     }
-//     if (filters.status) {
-//       filtered = filtered.filter((item) => item.status === filters.status);
-//     }
-  
-//     setFilteredData(filtered);
-  
-//     // Calculate the number of applied filters
-//     const count = Object.values(filters).filter((value) => value).length;
-//     setAppliedFiltersCount(count);
-  
-//     setDrawerFilterVisible(false); // Close the drawer
-//   };
-  
-const applyFilters = () => {
+  //   const applyFilters = () => {
+  //     // If no filters are applied, show all data
+  //     if (!filters.dcType && !filters.status) {
+  //       setFilteredData(responseData);
+  //       setAppliedFiltersCount(0);
+  //       setDrawerFilterVisible(false);
+  //       return;
+  //     }
+
+  //     // Apply filters
+  //     let filtered = [...responseData];
+
+  //     if (filters.dcType) {
+  //       filtered = filtered.filter((item) => item.dcType === filters.dcType);
+  //     }
+  //     if (filters.status) {
+  //       filtered = filtered.filter((item) => item.status === filters.status);
+  //     }
+
+  //     setFilteredData(filtered);
+
+  //     // Calculate the number of applied filters
+  //     const count = Object.values(filters).filter((value) => value).length;
+  //     setAppliedFiltersCount(count);
+
+  //     setDrawerFilterVisible(false); // Close the drawer
+  //   };
+
+  const applyFilters = () => {
     if (activeTab === "1") {
       // Filtering logic for Tab 1 (responseData)
       if (!filters.dcType && !filters.status) {
@@ -177,7 +154,7 @@ const applyFilters = () => {
         setDrawerFilterVisible(false);
         return;
       }
-  
+
       let filtered = [...responseData];
       if (filters.dcType) {
         filtered = filtered.filter((item) => item.dcType === filters.dcType);
@@ -194,7 +171,7 @@ const applyFilters = () => {
         setDrawerFilterVisible(false);
         return;
       }
-  
+
       let filtered = [...toData];
       if (filters.dcType) {
         filtered = filtered.filter((item) => item.dcType === filters.dcType);
@@ -204,14 +181,14 @@ const applyFilters = () => {
       }
       setFilteredData1(filtered);
     }
-  
+
     // Calculate applied filters count
     const count = Object.values(filters).filter((value) => value).length;
     setAppliedFiltersCount(count);
-  
+
     setDrawerFilterVisible(false); // Close the drawer
   };
-  
+
   const resetFilters = () => {
     setFilters({
       dcType: '',
@@ -221,7 +198,6 @@ const applyFilters = () => {
     setAppliedFiltersCount(0);
     form.resetFields();
   };
-
   const getGatePassData = () => {
     const unitValue = authdata?.unitId;
     const req = { unitId: unitValue };
@@ -260,15 +236,29 @@ const applyFilters = () => {
     });
   };
 
-  const update = (dto: AssignReq) => {
+  const update = async (dto: AssignReq,) => {
+    const data = await service.getDcStatusId({ dcId: dto.dcId });
     const authdata = JSON.parse(localStorage.getItem('userName'));
-    (dto.updatedUser = authdata?.userName),
-      (dto.status = StatusEnum.SENT_FOR_APPROVAL),
-      (dto.isAssignable = AcceptableEnum.YES),
-      (dto.assignBy = form.getFieldValue('assignBy'));
+    dto.updatedUser = authdata?.userName;
+    const status = data.data.status
+    if (status == StatusEnum.ASSIGN_TO_APPROVAL) {
+      dto.status = StatusEnum.HR_APPROVAL_PENDING;
+      dto.isAssignable = AcceptableEnum.YES;
+    } else if (status == StatusEnum.HR_APPROVAL_PENDING) {
+      dto.status = StatusEnum.HR_APPROVAL;
+      dto.isAssignable = AcceptableEnum.NO;
+    } else if (status == StatusEnum.HR_APPROVAL) {
+      dto.status = StatusEnum.HOD_APPROVAL
+      dto.isAssignable = AcceptableEnum.YES;
+    } else {
+      dto.status = StatusEnum.SENT_FOR_APPROVAL
+      dto.isAssignable = AcceptableEnum.YES;
+    }
+    dto.assignBy = form.getFieldValue('assignBy');
     dto.emailId = form.getFieldValue('emailId');
     dto.dcId = form.getFieldValue('dcId');
-    console.log(dto);
+
+
     service
       .updateDc(dto)
       .then((res) => {
@@ -332,14 +322,14 @@ const applyFilters = () => {
           <p>Purpose of this DC : ${form.getFieldValue('purpose')}</p>
           <p>Please click the link below for details:</p>
           <input type="hidden" id="assignBy" value=${form.getFieldValue(
-            'assignBy'
-          )} /> 
+      'assignBy'
+    )} /> 
           <input type="hidden" id="dcId" value=${form.getFieldValue('dcId')} />
       
           <a
-            href="https://gatex.schemaxtech.in/#/dc-email-detail-view/${form.getFieldValue(
-              'dcId'
-            )}"
+            href="http://localhost:4200/#/dc-email-detail-view/${form.getFieldValue(
+      'dcId'
+    )}"
             style="
               display: inline-block;
               padding: 10px 20px;
@@ -351,9 +341,9 @@ const applyFilters = () => {
             >View Details of GatePass</a
           >
           <a
-          href="https://gatex.schemaxtech.in/#/dc-email/${form.getFieldValue(
-            'dcId'
-          )}"
+          href="http://localhost:4200/#/dc-email/${form.getFieldValue(
+      'dcId'
+    )}"
           style="
             display: inline-block;
             padding: 10px 20px;
@@ -365,9 +355,9 @@ const applyFilters = () => {
           >Accept Gate Pass</a
         >
         <a
-          href="https://gatex.schemaxtech.in/#/dc-reject-mail/${form.getFieldValue(
-            'dcId'
-          )}"
+          href="http://localhost:4200/#/dc-reject-mail/${form.getFieldValue(
+      'dcId'
+    )}"
           style="
             display: inline-block;
             padding: 10px 20px;
@@ -469,9 +459,9 @@ const applyFilters = () => {
     onFilter: (value, record) =>
       record[dataIndex]
         ? record[dataIndex]
-            .toString()
-            .toLowerCase()
-            .includes(value.toLowerCase())
+          .toString()
+          .toLowerCase()
+          .includes(value.toLowerCase())
         : false,
     onFilterDropdownVisibleChange: (visible) => {
       if (visible) {
@@ -501,7 +491,7 @@ const applyFilters = () => {
     setSelectedDc(data);
     setEditDrawerVisible(true);
   };
-  console.log(selectedDc, 'selected DC');
+
 
   const userUnitName = authdata?.unitName;
 
@@ -517,7 +507,7 @@ const applyFilters = () => {
       render: (text, object, index) => (page - 1) * 10 + (index + 1),
     },
     {
-      title: 'DC Number',
+      title: 'GatePass No',
       dataIndex: 'dcNumber',
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -525,7 +515,7 @@ const applyFilters = () => {
       ...getColumnSearchProps('dcNumber'),
     },
     {
-      title: 'DC Type',
+      title: 'GatePass Type',
       dataIndex: 'dcType',
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -649,6 +639,11 @@ const applyFilters = () => {
         if (status === 'CLOSED') color = 'gray';
         if (status === 'SENT FOR SECURITY CHECK IN') color = 'orange';
         if (status === 'SENT FOR SECURITY RE CHECK IN') color = 'orange';
+        if (status === 'HOD APPROVAL PENDING') color = 'red';
+        if (status === 'HR APPROVAL PENDING') color = 'red';
+        if (status === 'HOD APPROVAL') color = 'Yellow';
+        if (status === 'HR APPROVAL') color = 'Yellow';
+
 
         const tagStyle: React.CSSProperties = {
           backgroundColor: color,
@@ -792,7 +787,7 @@ const applyFilters = () => {
       render: (text, object, index) => (page - 1) * 10 + (index + 1),
     },
     {
-      title: 'DC Number',
+      title: 'Gate Pass No',
       dataIndex: 'dcNumber',
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -800,7 +795,7 @@ const applyFilters = () => {
       ...getColumnSearchProps('dcNumber'),
     },
     {
-      title: 'DC Type',
+      title: 'Gate Pass Type',
       dataIndex: 'dcType',
       onHeaderCell: () => ({
         style: { backgroundColor: '#047595', color: 'white' },
@@ -1103,7 +1098,7 @@ const applyFilters = () => {
       }
     });
   };
-  console.log(data, 'dataaa');
+
 
   function onSubmit(val) {
     console.log(val, 'val');
@@ -1160,7 +1155,7 @@ const applyFilters = () => {
       {/* <Table columns={columnsSkelton} dataSource={responseData}
                 scroll={{ x: 1400, y: 400 }} /> */}
 
-      <Tabs defaultActiveKey="1" onChange={(key) => {setActiveTab(key)}}>
+      <Tabs defaultActiveKey="1" onChange={(key) => { setActiveTab(key) }}>
         <TabPane
           tab={
             <span style={{ display: 'flex', alignItems: 'center' }}>
@@ -1391,13 +1386,13 @@ const applyFilters = () => {
               remarks: selectedDc?.remarks || ' ',
               weight: selectedDc?.weight || ' ',
             }}
-            // onValuesChange={(changedValues, allValues) => {
-            //     // if (selectedDc?.dcNumber) {
-            //     //   form.setFieldsValue({
-            //     //     fromUnitId: selectedDc.dcNumber
-            //     //   });
-            //     // }
-            //   }}
+          // onValuesChange={(changedValues, allValues) => {
+          //     // if (selectedDc?.dcNumber) {
+          //     //   form.setFieldsValue({
+          //     //     fromUnitId: selectedDc.dcNumber
+          //     //   });
+          //     // }
+          //   }}
           >
             <Row
               gutter={24}
@@ -1476,7 +1471,7 @@ const applyFilters = () => {
                         placeholder="Select Dept "
                         optionFilterProp="children"
                         allowClear
-                        // onChange={getAllToEmployees}
+                      // onChange={getAllToEmployees}
                       >
                         {deps?.map((dep) => {
                           return (
@@ -1882,20 +1877,20 @@ const applyFilters = () => {
             </Select>
           </Form.Item>
           <Form.Item name="status" label="Status">
-          <Select
-                  showSearch
-                  placeholder="Select Status"
-                  allowClear
-                  onChange={(value) => handleFilterChange('status', value)}
-                >
-                  {Object.keys(StatusEnum)?.map((type) => {
-                    return (
-                      <Option value={StatusEnum[type]}>
-                        {StatusEnum[type]}
-                      </Option>
-                    );
-                  })}
-                </Select>
+            <Select
+              showSearch
+              placeholder="Select Status"
+              allowClear
+              onChange={(value) => handleFilterChange('status', value)}
+            >
+              {Object.keys(StatusEnum)?.map((type) => {
+                return (
+                  <Option value={StatusEnum[type]}>
+                    {StatusEnum[type]}
+                  </Option>
+                );
+              })}
+            </Select>
           </Form.Item>
 
           <Row justify="space-between">

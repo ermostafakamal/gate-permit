@@ -28,7 +28,7 @@ export const DcMail = (props: DcMailProps) => {
         const req = new DcIdReq(Number(val))
         console.log(req, '-----------req');
         service.getDcDetailsById(req).then(res => {
-            console.log(res.data[0],'--reesponse')
+            console.log(res.data[0], '--reesponse')
             if (res.status) {
                 setData(res.data)
                 acceptDc(res.data[0])
@@ -42,14 +42,32 @@ export const DcMail = (props: DcMailProps) => {
 
 
     const acceptDc = (data) => {
-        console.log(data,'---accept dc')
-        const dto: AcceptReq = {
-            isAccepted: AcceptableEnum.YES,
-            acceptedUser: data.assign_by,
-            dcId: Number(id),
-            status: StatusEnum.SENT_FOR_SECURITY_CHECK,
-        };
-        // console.log(dto);
+        console.log(data, '---accept dc')
+        let dto = new AcceptReq();
+        if (data.status === "HR APPROVAL PENDING") {
+            dto = {
+                isAssignable: AcceptableEnum.NO,
+                acceptedUser: data.assign_by,
+                dcId: Number(id),
+                status: StatusEnum.HR_APPROVAL
+            } as AcceptReq;
+        }
+        else if (data.status === "HR APPROVAL") {
+            dto = {
+                isAssignable: AcceptableEnum.YES,
+                acceptedUser: data.assign_by,
+                dcId: Number(id),
+                status: StatusEnum.HOD_APPROVAL_PENDING
+            } as AcceptReq;
+        } else {
+            dto = {
+                isAssignable: AcceptableEnum.YES,
+                acceptedUser: data.assign_by,
+                dcId: Number(id),
+                status: StatusEnum.SENT_FOR_SECURITY_CHECK
+            } as AcceptReq;
+        }
+        console.log(dto);
         const currentDate = new Date();
         const approvedDate = moment(currentDate).format('YYYY-MM-DD')
         service.acceptDc(dto).then(res => {

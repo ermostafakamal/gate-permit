@@ -271,6 +271,43 @@ export class DcEntity {
     type: 'datetime'
   })
   returnedDate: Date;
+   @Column('varchar', {
+        name: 'challanaNo',
+        nullable: false
+    })
+    challanaNo: string;
+    @Column('varchar', {
+      name: 'receivers_Cell_No',
+      nullable: false
+  })
+  receiversCellNo: string;
+    @Column({
+      type: 'timestamp',
+      name: 'expected_arrival_date',
+      nullable: true 
+     })
+     expectedArrivalDate: any;
+     
+  @Column('varchar', {
+    nullable: true,
+    length: 300,
+    name: 'file_path'
+  })
+  filePath: string;
+
+  @Column('varchar', {
+    nullable: true,
+    length: 250,
+    name: 'file_name'
+  })
+  fileName: string;
+
+  @Column('varchar', {
+    nullable: true,
+    length: 250,
+    name: 'original_name'
+  })
+  originalName: string;
 
   @OneToMany(type => DcItemEntity, items => items.itemInfo, { cascade: true })
   dcItemInfo: DcItemEntity[];

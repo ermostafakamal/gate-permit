@@ -1,13 +1,12 @@
-import { Button, Card, Col, Descriptions, Modal, Row, Table, message } from "antd";
+import { AntDesignOutlined, ArrowLeftOutlined, DownloadOutlined, PrinterOutlined } from "@ant-design/icons";
+import { Avatar, Button, Card, Col, Descriptions, Image, message, Modal, Row, Table, Tooltip } from "antd";
 import DescriptionsItem from "antd/es/descriptions/Item";
 import { DcIdReq, ToAddressReq, UnitReq } from "libs/shared-models";
-import { AddressService, DcService } from "libs/shared-services";
-import React from "react";
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
-import DcPrint from './dc-print'
+import { AddressService, config, DcService } from "libs/shared-services";
 import moment from "moment";
-import { ArrowLeftOutlined, PrinterOutlined } from "@ant-design/icons";
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import DcPrint from './dc-print';
 
 export interface DcViewProps {
   dcId: number
@@ -23,10 +22,9 @@ export const DcDetailsView = (props: DcViewProps) => {
   const addressService = new AddressService();
   const [toAddressData, setToAddressData] = useState<any>([]);
   const { id, security } = useParams();
-
   const location = useLocation();
   const currentRoute = location.pathname;
-
+  const fileRootPath = config.IMAGE_UPLOAD_URL;
   useEffect(() => {
     getDc();
   }, [id])
@@ -39,7 +37,6 @@ export const DcDetailsView = (props: DcViewProps) => {
       }
     })
   }
-  console.log(data, 'data')
   useEffect(() => {
     if (data) {
       getFromAddress(data[0]?.fromUnitId),
@@ -76,9 +73,34 @@ export const DcDetailsView = (props: DcViewProps) => {
     })
   };
 
-  console.log(toAddressData, 'to')
+  const handleDownload = (fileName) => {
+    const fileUrl = `${config.IMAGE_UPLOAD_URL}/${fileName}`;
 
+    fetch(fileUrl)
+      .then(response => {
+        if (response.ok) {
+          response.blob().then(blob => {
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
 
+            // Set the download attribute to the file name
+            link.download = fileName; // Use the fileName directly for the download
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          });
+        } else {
+          message.error('Failed to download the file');
+        }
+      })
+      .catch(error => {
+        console.error('Error while downloading the file:', error);
+        message.error('An error occurred while downloading the file');
+      });
+  };
+
+  
+  
   const dcType = data[0]?.dcType
   console.log(dcType, 'dccc')
 
@@ -153,14 +175,7 @@ export const DcDetailsView = (props: DcViewProps) => {
       hideOnXs: true,
       hideOnSm: true,
     },
-    {
-      title: 'Challana No',
-      key: 'Challana No',
-      dataIndex: 'challanaNo',
-      align: 'right',
-      hideOnXs: true,
-      hideOnSm: true,
-    },
+
     // {
     //   title: 'Color',
     //   key: 'Color',
@@ -301,8 +316,8 @@ export const DcDetailsView = (props: DcViewProps) => {
         </span>
       } >
         <Descriptions size='small' column={{ xs: 1, sm: 2, md: 2, lg: 3, xl: 3 }}>
-          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>DC Number</span>}>{data[0]?.dcNumber}</DescriptionsItem>
-          { data[0]?.dispatchChallanNo && <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Dispatch Challan No</span>}>{data[0]?.dispatchChallanNo}</DescriptionsItem>}
+          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Gate Pass Number</span>}>{data[0]?.dcNumber}</DescriptionsItem>
+          {data[0]?.dispatchChallanNo && <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Dispatch Challan No</span>}>{data[0]?.dispatchChallanNo}</DescriptionsItem>}
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Created Date</span>}>{moment(data[0]?.createdDate)?.format('YYYY-MM-DD')}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Created By</span>}>{data[0]?.created_user}</DescriptionsItem>
           {/* <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Returnable</span>}>{data[0]?.returnable}</DescriptionsItem> */}
@@ -314,14 +329,52 @@ export const DcDetailsView = (props: DcViewProps) => {
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Status</span>}>{data[0]?.status}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Requested By</span>}>{data[0]?.requestedBy}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Attention Person</span>}>{data[0]?.attentionPerson}</DescriptionsItem>
-          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Dc Assign</span>}>{data[0]?.isDcAssign}</DescriptionsItem>
+          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Gate Pass Assign</span>}>{data[0]?.isDcAssign}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Assign By</span>}>{data[0]?.assignBy}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Email</span>}>{data[0]?.emailId}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Remarks</span>}>{data[0]?.remarks}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Is Accepted</span>}>{data[0]?.is_accepted}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Accepted By</span>}>{data[0]?.acceptedUser}</DescriptionsItem>
-          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Is DC Received </span>}>{data[0]?.isDcReceived}</DescriptionsItem>
+          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Is GatePass Received </span>}>{data[0]?.isDcReceived}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Received User</span>}>{data[0]?.received_user}</DescriptionsItem>
+          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>challana No</span>}>{data[0]?.challanaNo}</DescriptionsItem>
+          <Descriptions.Item label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>File Data</span>}>
+      {data[0]?.fileName ? (
+        <div style={{ textAlign: 'center', marginTop: 15 }}>
+          <Image
+            src={`${config.IMAGE_UPLOAD_URL}/${data[0].fileName}`}
+            alt="Gate Pass Data"
+            style={{
+              width: '150px',
+              height: '150px',
+              objectFit: 'cover',
+              borderRadius: '50%',
+              border: '2px solid #f0f0f0',
+            }}
+            preview={true}
+          />
+        </div>
+      ) : (
+        <Avatar
+          size={120}
+          icon={<AntDesignOutlined />}
+          alt="Employee Image"
+          style={{ marginBottom: 16, marginLeft: "30%" }}
+        />
+      )}
+
+      <Tooltip title="Download File" color="purple">
+        <Button
+          icon={<DownloadOutlined />}
+          style={{
+            border: '1px solid black',
+            backgroundColor: 'transparent',
+          }}
+          onClick={() => handleDownload(data[0]?.fileName)} // Trigger download with the file name
+        />
+      </Tooltip>
+    </Descriptions.Item>
+
         </Descriptions>
 
 

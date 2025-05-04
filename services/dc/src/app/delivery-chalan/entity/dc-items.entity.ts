@@ -66,11 +66,11 @@ export class DcItemEntity {
     })
     pieces: string;
 
-    @Column('varchar', {
-        name: 'challanaNo',
-        nullable: false
-    })
-    challanaNo: string;
+    // @Column('varchar', {
+    //     name: 'challanaNo',
+    //     nullable: false
+    // })
+    // challanaNo: string;
 
     @Column('int', {
         name: 'rate',

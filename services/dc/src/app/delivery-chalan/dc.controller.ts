@@ -1,11 +1,16 @@
-import { Body, Controller, Get, Post, Req, Res } from "@nestjs/common";
+import { Body, Controller, Get, Post, Req, Res, UploadedFile, UseInterceptors } from "@nestjs/common";
 import { ApplicationExceptionHandler } from "libs/backend-utils/src/lib/libs/application-exception-handler";
 import { DcService } from "./dc.service";
 import { CommonResponse } from "libs/shared-models/src/common";
 import { Response } from 'express';
-import { ApiBody, ApiProperty } from "@nestjs/swagger";
+import { ApiBody, ApiConsumes, ApiProperty } from "@nestjs/swagger";
 import { DcDto } from "./dto/dc.dto";
 import { MailerService } from "./send-mail";
+import { FileInterceptor } from "@nestjs/platform-express";
+import { diskStorage } from "multer";
+import { extname, join } from "path";
+import * as fs from 'fs';
+import { DcIdReq } from "libs/shared-models";
 
 @Controller("dc")
 export class DcController {
@@ -70,6 +75,7 @@ export class DcController {
     }
   }
 
+  @ApiBody({type:DcIdReq})
   @Post('/getDcDetailsById')
   async getDcDetailsById(@Body() req: any): Promise<CommonResponse> {
     try {
@@ -232,6 +238,7 @@ export class DcController {
       }
     }
 
+    
     @Post('/sendDcMail')
     async sendDcMail(@Body() req: any): Promise<CommonResponse> {
       try {
@@ -280,4 +287,51 @@ export class DcController {
         return (error);
       }
     }
+  
+    @Post('/getDcStatusId')
+    @ApiBody({ type: DcDto })
+    async getDcStatusId(@Body() req:any): Promise<CommonResponse> {
+      try {
+        return await this.dcService.getDcStatusId(req);
+      } catch (error) {
+        return (error);
+      }
+    }
+    
+   
+     @Post('/imageUpload')
+      @ApiConsumes('multipart/form-data')
+      @UseInterceptors(FileInterceptor('file', {
+        limits: { files: 1 },
+        storage: diskStorage({
+          destination: join(__dirname,'../../../','upload-files'),
+          filename: (req, file, callback) => {
+            const name = file.originalname.split('.')[0];
+            const fileExtName = extname(file.originalname);
+            const randomName = Array(4)
+              .fill(null)
+              .map(() => Math.round(Math.random() * 16).toString(16))
+              .join('');
+            callback(null, `${name}-${randomName}${fileExtName}`);
+          },
+        }),
+        fileFilter: (req, file, callback) => {
+          if (!file.originalname.match(/\.(png|jpeg|PNG|jpg|JPG|pjpeg|gif|tiff|x-tiff|x-png)$/)) {
+            return callback(new Error('Only png,jpeg,PNG,jpg,gif,tiff,x-tiff,z-png files are allowed!'), false);
+          }
+          callback(null, true);
+        },
+      }))
+    async imageUpload(@UploadedFile() file, @Body() uploadData: any): Promise<CommonResponse> {
+        try {
+         
+            const result = await this.dcService.imageUpload(file.path, file.filename, uploadData.id, file.originalname);
+            
+            return result ;
+        } catch (error) {
+            console.error('Error during image upload:', error);
+            return new CommonResponse(false, 500, 'Internal server error', null);
+        }
+    }
+    
 }

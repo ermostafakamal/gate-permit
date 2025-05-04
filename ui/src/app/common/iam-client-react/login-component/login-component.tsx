@@ -1,30 +1,27 @@
-import { Button, Card, Carousel, Col, Divider, Form, Input, Row, message, notification, } from "antd";
+import { Button, Card, Carousel, Col, Divider, Form, Input, Row, message } from "antd";
 import { Header } from "antd/es/layout/layout";
 import assetpic from "../login-component/images/Gatepassicon.png";
-import assetname from "../login-component/images/gatex-white.png";
+import assetname from "../login-component/images/gate-permit.png";
 // import productOne from "../../app/login-component-images/empty.png";
 // import productTwo from "../../app/login-component-images/empty.png";
-import AssetXpert1 from "../login-component/images/gatepass1.png";
-import AssetXpert2 from "../login-component/images/gatepass2.png";
+import { EyeInvisibleOutlined, EyeOutlined, } from '@ant-design/icons';
+import Axios from "axios";
+import downloadicon from "../login-component-images/Downlodeicon.png";
 import supporticon from "../login-component-images/Support-icon.png";
 import videoiconnew from "../login-component-images/Videoiconnew.png";
-import downloadicon from "../login-component-images/Downlodeicon.png";
 import WhatsappIcon from "../login-component-images/Whatsappicon.png";
 import SchemaxLogoWhite1 from "../login-component-images/X Logo 2.png";
-import { EyeOutlined, EyeInvisibleOutlined, } from '@ant-design/icons';
+import AssetXpert1 from "../login-component/images/gatepass1.png";
+import AssetXpert2 from "../login-component/images/gatepass2.png";
 import './login-component.css';
-import Axios from "axios";
 
-import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { useLocation, useNavigate } from "react-router-dom";
-import SchemaxLogo from '../login-component-images/schemax-logo.png';
-import { LoginUserDto, UserPermissionsDto } from "../user-models";
-import { ActionTypes } from "../action-types";
-import { useIAMClientState } from "../iam-client";
-import { loginUser } from "../actions";
 import { LoginDto } from "libs/shared-models";
 import { UserManagementServices } from "libs/shared-services";
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useIAMClientState } from "../iam-client";
+import SchemaxLogo from '../login-component-images/schemax-logo.png';
 
 interface LocationState {
     from: { pathname: string };

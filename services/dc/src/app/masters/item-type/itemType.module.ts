@@ -5,10 +5,11 @@ import { ItemTypeAdapter } from "./dto/itemType.adapter";
 import { ItemTypeController } from "./itemType.controller";
 import { ItemTypeService } from "./itemType.service";
 import { ItemTypeEntityRepository } from "./repository/itemType.repository";
+import { ItemTypeEntity } from "./entity/itemType.entity";
 
 @Module({
     imports: [TypeOrmModule.forFeature([
-      // UserEntity
+      ItemTypeEntity
     ])],
     controllers: [ItemTypeController],
     providers: [ItemTypeService,ItemTypeAdapter,ItemTypeEntityRepository,ApplicationExceptionHandler],

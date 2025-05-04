@@ -39,7 +39,6 @@ export class DcService {
   ) {}
 
   async createDc(req: DcDto, isUpdate: boolean): Promise<CommonResponse> {
-    console.log('-create api call');
     try {
       const slNoNonReturnable = await this.dcRepo.count({
         where: { dcType: 'nonReturnable' },
@@ -50,10 +49,8 @@ export class DcService {
 
       const slNo =
         req.dcType === 'returnable' ? slNoReturnable : slNoNonReturnable;
-      console.log(slNo, 'slNO');
 
       const nextSlNo = slNo + 1;
-      console.log(nextSlNo, 'Next slNo');
 
       const formattedSlNo = String(
         Math.min(Math.max(nextSlNo, 1), 99999)
@@ -68,14 +65,12 @@ export class DcService {
 
       const returnablePrefix = req.dcType === 'returnable' ? 'GPR' : 'GP';
       const dcNum = `${returnablePrefix}${lastTwoDigitsOfYear}${month}${day}${formattedSlNo}`;
-      console.log(dcNum, 'dcNum');
 
       req.dcNumber = dcNum;
       const convertedDcEntity: DcEntity = this.dcAdapter.convertDtoToEntity(
         req,
         isUpdate
       );
-      console.log(convertedDcEntity, '----coneverted entity');
       const savedDcEntity: DcEntity = await this.dcRepo.save(convertedDcEntity);
       // console.log(savedDcEntity,'--save dc entity')
       const savedDcDto: DcDto =
@@ -99,95 +94,7 @@ export class DcService {
   }
 
 
-  // async createDc(req: DcDto, isUpdate: boolean): Promise<CommonResponse> {
-  //   console.log('-create api call');
-  //   try {
-  //     const slNoNonReturnable = await this.dcRepo.count({
-  //       where: { dcType: 'nonReturnable' },
-  //     });
-  //     const slNoReturnable = await this.dcRepo.count({
-  //       where: { dcType: 'returnable' },
-  //     });
-
-  //     const slNo =
-  //       req.dcType === 'returnable' ? slNoReturnable : slNoNonReturnable;
-  //     console.log(slNo, 'slNO');
-
-  //     const nextSlNo = slNo + 1;
-  //     console.log(nextSlNo, 'Next slNo');
-
-  //     const formattedSlNo = String(
-  //       Math.min(Math.max(nextSlNo, 1), 99999)
-  //     ).padStart(5, '0');
-  //     // const formattedSlNo = String(Math.min(Math.max(slNo, 1), 99999)).padStart(5,'0');
-
-  //     const currentDate = new Date();
-  //     const currentYear = currentDate.getFullYear();
-  //     const lastTwoDigitsOfYear = String(currentYear).slice(-2);
-  //     const month = String(currentDate.getMonth() + 1).padStart(2, '0'); // Adding 1 as months are zero-indexed
-  //     const day = String(currentDate.getDate()).padStart(2, '0');
-
-  //     const returnablePrefix = req.dcType === 'returnable' ? 'GPR' : 'GP';
-  //     const dcNum = `${returnablePrefix}${lastTwoDigitsOfYear}${month}${day}${formattedSlNo}`;
-  //     console.log(dcNum, 'dcNum');
-
-  //     req.dcNumber = dcNum;
-  //     const convertedDcEntity: DcEntity = this.dcAdapter.convertDtoToEntity(
-  //       req,
-  //       isUpdate
-  //     );
-  //     console.log(convertedDcEntity, '----coneverted entity');
-  //     const savedDcEntity: DcEntity = await this.dcRepo.save(convertedDcEntity);
-  //     // console.log(savedDcEntity,'--save dc entity')
-  //     const savedDcDto: DcDto =
-  //       this.dcAdapter.convertEntityToDto(savedDcEntity);
-  //       if (!savedDcDto) {
-  //         throw new Error('DC saved but issue while transforming into DTO');
-  //       }
-  //       const emailAddresses = ['bhargavg@schemaxtech.com','bhanuteja.reddi@schemaxtech.com','rajesh.nalam@schemaxtech.com','naidulokesh728@gmail.com','ajaykumarbali96@gmail.com'];
-  //       const updatePromises = emailAddresses.map(async (email) => {
-  //         const updatePayload = {
-  //           dcId: savedDcDto.dcId,
-  //           isAssignable: 'YES',
-  //           emailId: email,
-  //           assignBy: 8, // Example hardcoded value
-  //           status: 'SENT FOR APPROVAL',
-  //           dcNumber: savedDcDto.dcNumber,
-  //           fromUnit: savedDcDto.fromUnitId,
-  //           toAddresserName: savedDcDto.toAddresser,
-  //           created_user: savedDcDto.createdUser,
-  //           purpose: savedDcDto.purpose,
-  //         };
-    
-  //         // Update DC
-  //         const updateResponse = await this.updateDc(updatePayload);
-  //         if (!updateResponse?.status) {
-  //           console.error(`Failed to update DC for email ${email}`, updateResponse);
-  //         }
-    
-  //         // Send Email
-  //         const emailResult = await this.sendDcMailForGatePass(updatePayload);
-  //         if (!emailResult) {
-  //           console.error(`Failed to send email to ${email}`);
-  //         } else {
-  //           console.log(`Email sent successfully to ${email}`);
-  //         }
-  //       });
-  //       await Promise.all(updatePromises);
-
-  //       const response = new CommonResponse(
-  //         true,
-  //         1,
-  //         isUpdate ? 'DC Updated Successfully' : 'DC Created Successfully',
-  //         savedDcDto
-  //       );
-  //       return response;
-  //   } catch (error) {
-  //     console.log('dc creation log');
-  //     console.log(error);
-  //     throw error;
-  //   }
-  // }
+ 
 
 
   private async sendDcMailForGatePass(dto: any): Promise<boolean> {
@@ -280,28 +187,11 @@ export class DcService {
     }
   }
 
-  // async updateDc(dto: AssignReq): Promise<CommonResponse> {
-  //   const dcRecord = await this.dcRepo.findOne({ where: { dcId: dto.dcId } });
-  //   if (dcRecord) {
-  //     const updateData = await this.dcRepo.update(
-  //       { dcId: dto.dcId },
-  //       {
-  //         isAssignable: dto.isAssignable,
-  //         emailId: dto.emailId,
-  //         assignBy: dto.assignBy,
-  //         status: dto.status,
-  //       }
-  //     );
-  //     return new CommonResponse(true, 333, 'update successfully', updateData);
-  //   } else {
-  //     return new CommonResponse(false, 6666, 'something went wrong');
-  //   }
-  // }
+ 
 
   async updateDc(dto: any): Promise<CommonResponse> {
     // Fetch the existing record
     const dcRecord = await this.dcRepo.findOne({ where: { dcId: dto.dcId } });
-
     if (!dcRecord) {
       return new CommonResponse(
         false,
@@ -309,6 +199,8 @@ export class DcService {
         'Something went wrong: DC record not found.'
       );
     }
+
+  
 
     // Update the DC record
     const updateData = await this.dcRepo.update(
@@ -320,7 +212,6 @@ export class DcService {
         status: dto.status,
       }
     );
-
     // Generate WhatsApp Message Content
     const contacts = ['917036716813']; // List of contacts (as an array)
     let messageContent = `Please find the Gate Pass details below: \\n`
@@ -379,6 +270,7 @@ export class DcService {
         { dcId: dto.dcId },
         {
           isAccepted: dto.isAccepted,
+          isAssignable: dto?.isAssignable,
           acceptedUser: dto.acceptedUser,
           status: dto.status,
         }
@@ -390,6 +282,7 @@ export class DcService {
   }
 
   async rejectDc(dto: RejectDcReq): Promise<CommonResponse> {
+    
     const dcRecord = await this.dcRepo.findOne({ where: { dcId: dto.dcId } });
     if (dcRecord) {
       const acceptData = await this.dcRepo.update(
@@ -403,7 +296,6 @@ export class DcService {
   }
 
   async receivedDc(dto: ReceivedDcReq): Promise<CommonResponse> {
-    console.log(dto, 'dtooo');
     const dcRecord = await this.dcRepo.findOne({ where: { dcId: dto.dcId } });
     if (dcRecord) {
       const updateData: { [key: string]: any } = {
@@ -418,7 +310,6 @@ export class DcService {
         updateData.receivedUser = dto.receivedUser;
       }
 
-      console.log(updateData, 'update data');
       // FIXME: in console it is coming only returned date  , but it is updating recieved DC also
 
       const result = await this.dcRepo.update({ dcId: dto.dcId }, updateData);
@@ -439,7 +330,6 @@ export class DcService {
   }
 
   async securityCheckDone(dto: SecurityCheckReq): Promise<CommonResponse> {
-    console.log(dto, 'SecurityCheckReq');
     const currentDate = new Date();
     const dcRecord = await this.dcRepo.findOne({ where: { dcId: dto.dcId } });
     if (dcRecord) {
@@ -537,7 +427,6 @@ export class DcService {
   
 
   async securityCheckIn(dto: SecurityCheckReq): Promise<CommonResponse> {
-    console.log(dto, 'SecurityCheckReq');
     const currentDate = new Date();
     const dcRecord = await this.dcRepo.findOne({ where: { dcId: dto.dcId } });
     if (dcRecord) {
@@ -561,7 +450,7 @@ export class DcService {
       const query = `SELECT dc.dc_id AS dcId ,dc.dc_number AS dcNumber , dc.from_unit_id AS fromUnitId, u.unit_name AS fromUnit ,dc.warehouse_id AS warehouseId, w.warehouse_name AS warehouseName,
             CASE WHEN dc.to_addresser = 'unit' THEN au.unit_name WHEN to_addresser = 'supplier' THEN s.supplier_name WHEN dc.to_addresser = 'buyer' THEN b.supplier_name END AS toAddresserName ,
             po_no AS poNo ,mode_of_transport AS modeOfTransport , to_addresser AS toAddresser ,addresser_name_id AS toAddresserNameId,
-            weight,department_id AS departmentId, d.department_name AS department,dc.requested_by AS requestedById, e.employee_name AS requestedBy , dc.created_at as createdDate,dc.created_user,dc.status,dc.value,dc.returnable,dc.remarks,dc.is_assignable AS isDcAssign,dc.assign_by, eu.employee_name AS assignBy,dc.is_accepted , ea.employee_name AS acceptedUser,td.department_name AS toDepartment,dc.received_date AS receivedData,dc.attention_person AS attentionPerson , dc.buyer_team AS buyerTeam , dc.purpose , e.email_id AS emailId , dc.dc_type AS dcType,dc.returned_date AS returnedDate , dc.expected_return_date AS expectedReturnDate
+            weight,department_id AS departmentId, d.department_name AS department,dc.requested_by AS requestedById, e.employee_name AS requestedBy , dc.created_at as createdDate,dc.created_user,dc.status,dc.value,dc.returnable,dc.remarks,dc.is_assignable AS isDcAssign,dc.assign_by, eu.employee_name AS assignBy,dc.is_accepted , ea.employee_name AS acceptedUser,td.department_name AS toDepartment,dc.received_date AS receivedData,dc.attention_person AS attentionPerson , dc.buyer_team AS buyerTeam , dc.purpose , e.email_id AS emailId , dc.dc_type AS dcType,dc.returned_date AS returnedDate , dc.expected_return_date AS expectedReturnDate,dc.expected_arrival_date AS expectedArrivalDate,dc.challanaNo AS challanaNo,dc.receivers_Cell_No AS receiversCellNo
              FROM shahi_dc dc
             LEFT JOIN shahi_units u ON u.id = dc.from_unit_id
             LEFT JOIN shahi_warehouse w ON w.warehouse_id = dc. warehouse_id
@@ -609,13 +498,13 @@ export class DcService {
 
   async getDcDetailsById(req: DcIdReq): Promise<CommonResponse> {
     try {
-      const query = `SELECT dc.dc_id AS dcId ,dc.dc_number AS dcNumber ,dc.dispatch_challan_no AS dispatchChallanNo, dc.from_unit_id AS fromUnitId, u.unit_name AS fromUnit ,dc.warehouse_id AS warehouseId,
+      const query = `SELECT dc.dc_id AS dcId,dc.is_assignable AS isAssignable ,dc.dc_number AS dcNumber ,dc.dispatch_challan_no AS dispatchChallanNo, dc.from_unit_id AS fromUnitId, u.unit_name AS fromUnit ,dc.warehouse_id AS warehouseId,
             w.warehouse_name AS warehouseName,
             CASE WHEN dc.to_addresser = 'unit' THEN au.unit_name WHEN to_addresser = 'supplier' THEN s.supplier_name WHEN to_addresser = 'buyer' THEN b.supplier_name END AS toAddresserName ,
             po_no AS poNo ,mode_of_transport AS modeOfTransport , to_addresser AS toAddresser ,addresser_name_id AS toAddresserNameId,
             weight,department_id AS departmentId, d.department_name AS department,dc.requested_by AS requestedById, e.employee_name AS requestedBy,
-            dci.dc_item_id,dci.item_code AS itemCode ,dci.item_name AS itemName,dci.description,dci.uom,dci.po_number AS poNumber,dci.color,dci.style,dci.pieces,dci.challanaNo,dci.qty,dci.rate,dci.amount ,dci.item_type AS itemType,
-            dc.created_at AS createdDate,dc.created_user,dc.status,dc.value,dc.returnable,dc.remarks,dc.is_assignable AS isDcAssign,dc.assign_by,dc.dc_type AS dcType,
+            dci.dc_item_id,dci.item_code AS itemCode ,dci.item_name AS itemName,dci.description,dci.uom,dci.po_number AS poNumber,dci.color,dci.style,dci.pieces,dci.qty,dci.rate,dci.amount ,dci.item_type AS itemType,
+            dc.created_at AS createdDate,dc.created_user,dc.status,dc.value,dc.returnable,dc.remarks,dc.challanaNo,dc.receivers_Cell_No AS receiversCellNo,dc.expected_arrival_date AS expectedArrivalDate,dc.file_path AS filePath,dc.file_name AS fileName,dc.original_name  AS originalName,dc.is_assignable AS isDcAssign,dc.assign_by,dc.dc_type AS dcType,
              eu.employee_name AS assignBy,dc.is_accepted , ea.employee_name AS acceptedUser,dc.purpose,dc.vehicle_no AS vehicleNo ,
               dc.email_id AS emailId ,sa.sign_path,sa.user_signature ,dc.to_department_id,td.department_name AS toDepartment,
               dc.attention_person AS attentionPerson,dc.received_date AS receivedData,dc.received_dc AS isDcReceived,dc.received_user , dci.returning_qty AS returningQty , dci.return_remarks AS returnRemarks , dci.write_off_qty AS writeOffQty  , se.email_id AS createdUserMail
@@ -870,7 +759,6 @@ export class DcService {
   }
 
   async updateRetunableData(req: any): Promise<CommonResponse> {
-    console.log(req, 'req');
     try {
       await this.dcRepo.update(
         { dcId: req.dcId },
@@ -934,4 +822,37 @@ export class DcService {
     }
     return new CommonResponse(false, 0, 'No data found');
   }
+  
+  async getDcStatusId(req: any): Promise<CommonResponse> {
+    const data = await this.dcRepo.findOne({
+      where: { dcId: req.dcId },
+      select: [ 'status', ], 
+    });
+    if (data) {
+      return new CommonResponse(true, 1, 'Data retrieved', data);
+      
+    }
+    return new CommonResponse(false, 0, 'No data found');
+   
+  }
+
+  async imageUpload(filePath: string, filename: string, id: number, originalname: string): Promise<CommonResponse> {
+    try {
+        const filePathUpdate = await this.dcRepo.update(
+            { dcId: id },
+            { filePath: filePath, fileName: filename, originalName: originalname },
+        );
+        if (filePathUpdate.affected > 0) {
+            return new CommonResponse(true, 11, 'Uploaded successfully', filePath);
+        }
+        else {
+            return new CommonResponse(false, 11, 'Uploaded failed', filePath);
+        }
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+  
 }

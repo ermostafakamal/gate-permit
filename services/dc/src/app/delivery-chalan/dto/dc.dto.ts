@@ -70,6 +70,14 @@ export class DcDto {
     toDepartmentId?:number;
     @ApiProperty()
     expectedReturnDate?: any;
+    @ApiProperty()
+    challanaNo?: string;
+    @ApiProperty()
+    expectedArrivalDate?: any;
+    @ApiProperty()
+    receiversCellNo?: string
+
+
     /**
      * 
      * @param dcId 
@@ -100,7 +108,7 @@ export class DcDto {
      * @param buyerTeam
      * @param dcType
      */
-    constructor( dcId: number, dcNumber: string, dispatchChallanNo: string, fromUnitId: number, warehouseId: number, departmentId: number, poNo: string, modeOfTransport: string, toAddresser: string, addresserNameId: number, weight: string, vehicleNo: string, returnable: string, purpose: string, value: string, status: StatusEnum, requestedBy: number, remarks: string, isAccepted:AcceptableEnum, isAssignable:AcceptableEnum,assignBy:number,dcItemDetails: DcItemsDto[], createdAt?: Date, createdUser?: string | null, updatedAt?: Date, updatedUser?: string | null, isActive?: boolean, versionFlag?: number,acceptedUser?: number,attentionPerson?: string,toDepartmentId?:number,buyerTeam?: string,dcType?: string,expectedReturnDate?: string
+    constructor( dcId: number, dcNumber: string, dispatchChallanNo: string, fromUnitId: number, warehouseId: number, departmentId: number, poNo: string, modeOfTransport: string, toAddresser: string, addresserNameId: number, weight: string, vehicleNo: string, returnable: string, purpose: string, value: string, status: StatusEnum, requestedBy: number, remarks: string, isAccepted:AcceptableEnum, isAssignable:AcceptableEnum,assignBy:number,dcItemDetails: DcItemsDto[], createdAt?: Date, createdUser?: string | null, updatedAt?: Date, updatedUser?: string | null, isActive?: boolean, versionFlag?: number,acceptedUser?: number,attentionPerson?: string,toDepartmentId?:number,buyerTeam?: string,dcType?: string,expectedReturnDate?: string,challanaNo?: string,expectedArrivalDate?: any,receiversCellNo?: string
 
     ){
         this.dcId = dcId;
@@ -137,5 +145,9 @@ export class DcDto {
         this.buyerTeam = buyerTeam;
         this.dcType = dcType;
         this.expectedReturnDate = expectedReturnDate;
+        this.challanaNo= challanaNo
+        this.expectedArrivalDate =expectedArrivalDate
+        this.receiversCellNo = receiversCellNo
+
     }
 }

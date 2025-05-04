@@ -754,7 +754,7 @@ export default function SecurityHeadReport() {
   return (
     <>
       <Card
-        title={<span style={{ color: 'white' }}> <FileTextOutlined style={{ fontSize: "24px", marginRight: "8px" }} /> Gate Pass DC Transaction reports</span>}
+        title={<span style={{ color: 'white' }}> <FileTextOutlined style={{ fontSize: "24px", marginRight: "8px" }} /> Gate Pass Transaction Reports</span>}
         headStyle={{ backgroundColor: '#047595', color: 'black' }}
       >
         <Form form={form} layout="vertical">

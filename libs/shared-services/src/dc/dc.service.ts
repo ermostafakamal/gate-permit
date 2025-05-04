@@ -111,6 +111,13 @@ export class DcService extends CommonAxiosServicePms {
     async getAllGatePassReturnable(req:UnitReq): Promise<any> {
         return await this.axiosPostCall(this.DcController + '/getAllGatePassReturnable',req);
     }
+    async getDcStatusId(req:any): Promise<any> {
+        return await this.axiosPostCall(this.DcController + '/getDcStatusId',req);
+    }
+
+    async imageUpload(formData: any): Promise<CommonResponse> {
+        return this.axiosPostCall(this.DcController + '/imageUpload', formData)
+    }
     
 }
 
