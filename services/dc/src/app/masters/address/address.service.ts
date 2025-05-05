@@ -90,7 +90,7 @@ console.log(convertedAddressEntity,"aaaaaaaaaaaaaaaaaaa");
     try {
       const query = `SELECT a.address_id AS addressId,addresser, addresser_name_id,
       CASE WHEN addresser = 'unit' THEN u.unit_name END AS addresserName, line_one AS lineOne, line_two AS lineTwo, city, dist, pin_code AS pinCode,
-       state, country,mobileNo a.created_at AS createdAt ,a.gst_no AS gstNo,a.cst_no AS cstNo , a.is_active AS isActive, a.addresser_name_id AS addresserNameId
+       state, country,a.mobileNo, a.created_at AS createdAt ,a.gst_no AS gstNo,a.cst_no AS cstNo , a.is_active AS isActive, a.addresser_name_id AS addresserNameId
             FROM shahi_address a
             LEFT JOIN shahi_units u ON u.id = a.addresser_name_id AND a.addresser = 'unit'
             WHERE addresser = 'unit' AND a.addresser_name_id = ${req.unitId}`;
