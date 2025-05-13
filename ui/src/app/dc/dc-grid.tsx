@@ -327,7 +327,7 @@ const DCGrid = () => {
           <input type="hidden" id="dcId" value=${form.getFieldValue('dcId')} />
       
           <a
-            href="https://gatepermit-be.bgc-bd.com/#/dc-email-detail-view/${form.getFieldValue(
+            href="https://gatepermit.bgc-bd.com/#/dc-email-detail-view/${form.getFieldValue(
       'dcId'
     )}"
             style="
@@ -341,7 +341,7 @@ const DCGrid = () => {
             >View Details of GatePass</a
           >
           <a
-          href="https://gatepermit-be.bgc-bd.com/#/dc-email/${form.getFieldValue(
+          href="https://gatepermit.bgc-bd.com/#/dc-email/${form.getFieldValue(
       'dcId'
     )}"
           style="
@@ -355,7 +355,7 @@ const DCGrid = () => {
           >Accept Gate Pass</a
         >
         <a
-          href="https://gatepermit-be.bgc-bd.com/#/dc-reject-mail/${form.getFieldValue(
+          href="https://gatepermit.bgc-bd.com/#/dc-reject-mail/${form.getFieldValue(
       'dcId'
     )}"
           style="

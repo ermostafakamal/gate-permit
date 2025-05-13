@@ -128,7 +128,7 @@ export const DcMail = (props: DcMailProps) => {
           <p>Please click the link below for details:</p>
       
           <a
-            href="https://gatepermit-be.bgc-bd.com/#/dc-email-detail-view/${dcId}"
+            href="https://gatepermit.bgc-bd.com/#/dc-email-detail-view/${dcId}"
             style="
               display: inline-block;
               padding: 10px 20px;

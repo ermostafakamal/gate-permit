@@ -138,7 +138,7 @@ export class DcService {
             <input type="hidden" id="dcId" value=${dto.dcId} />
         
             <a
-              href="https://gatepermit-be.bgc-bd.com/#/dc-email-detail-view/${dto.dcId}"
+              href="https://gatepermit.bgc-bd.com/#/dc-email-detail-view/${dto.dcId}"
               style="
                 display: inline-block;
                 padding: 10px 20px;
@@ -150,7 +150,7 @@ export class DcService {
               >View Details of GatePass</a
             >
             <a
-            href="https://gatepermit-be.bgc-bd.com/#/dc-email/${dto.dcId}"
+            href="https://gatepermit.bgc-bd.com/#/dc-email/${dto.dcId}"
             style="
               display: inline-block;
               padding: 10px 20px;
@@ -162,7 +162,7 @@ export class DcService {
             >Accept Gate Pass</a
           >
           <a
-            href="https://gatepermit-be.bgc-bd.com/#/dc-reject-mail/${dto.dcId}"
+            href="https://gatepermit.bgc-bd.com/#/dc-reject-mail/${dto.dcId}"
             style="
               display: inline-block;
               padding: 10px 20px;

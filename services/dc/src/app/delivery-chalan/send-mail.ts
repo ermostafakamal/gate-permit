@@ -16,8 +16,8 @@ export class MailerService {
       port: 587,
       secure: false,
       auth: {
-        user: 'shahimnb.bot@shahi.co.in',
-        pass: 'ukir yeur yyre mxgt',
+        user: 'ajaykumarbali96@gmail.com',
+        pass: 'ajbx aadw hcoa vibf',
       },
     });
   }

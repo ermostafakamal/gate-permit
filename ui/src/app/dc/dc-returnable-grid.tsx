@@ -130,7 +130,7 @@ console.log(responseData,"responseData111return")
           <input type="hidden" id="dcId" value=${form.getFieldValue('dcId')} />
       
           <a
-            href="https://gatepermit-be.bgc-bd.com/#/dc-email-detail-view/${form.getFieldValue('dcId')}"
+            href="https://gatepermit.bgc-bd.com/#/dc-email-detail-view/${form.getFieldValue('dcId')}"
             style="
               display: inline-block;
               padding: 10px 20px;
@@ -142,7 +142,7 @@ console.log(responseData,"responseData111return")
             >View Details of GatePass</a
           >
           <a
-          href="https://gatepermit-be.bgc-bd.com/#/dc-email/${form.getFieldValue('dcId')}"
+          href="https://gatepermit.bgc-bd.com/#/dc-email/${form.getFieldValue('dcId')}"
           style="
             display: inline-block;
             padding: 10px 20px;
@@ -154,7 +154,7 @@ console.log(responseData,"responseData111return")
           >Accept DC</a
         >
         <a
-          href="https://gatepermit-be.bgc-bd.com/#/dc-reject-mail/${form.getFieldValue('dcId')}"
+          href="https://gatepermit.bgc-bd.com/#/dc-reject-mail/${form.getFieldValue('dcId')}"
           style="
             display: inline-block;
             padding: 10px 20px;
