@@ -8,7 +8,9 @@ import { DownloadOutlined, PrinterOutlined } from "@ant-design/icons";
 import moment from "moment";
 import './dc-print.css';
 import sign from '../../../../ui/src/assets/WhatsApp Image 2023-12-14 at 12-8731.jpeg'
+import Asset from '../../app/common/iam-client-react/login-component/images/gate permitAsset 740.png';
 import { numberToWords } from "amount-to-words";
+import BGlogo from '../../../../ui/src/app/basic-layout/BGlogo.jpeg';
 export interface DcPrintProps {
     dcId: any
     // printDc: () => void
@@ -128,6 +130,15 @@ export function DcPrint(props: DcPrintProps) {
 
                         <Row gutter={24} >
                             <Col span={20} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingLeft: '65px' }}>
+                             <img
+                                   src={BGlogo}
+                                   alt="Logo"
+                                   style={{
+                                     width: 'auto',       // Keeps the aspect ratio
+                                     height: '100px',      // Ensures consistent height for the logo
+                                     marginRight: '100%',  // Pushes the image to the far right
+                                   }}
+                                 />
                                 <h3 style={{ textAlign: 'center', fontFamily: 'serif' }}>{'SQ CELSIUS LIMITED'}</h3>
                                 <div style={{ textAlign: 'center', fontFamily: 'serif' }}>
                                     <h4>{data[0]?.fromUnit}<br />
@@ -138,7 +149,7 @@ export function DcPrint(props: DcPrintProps) {
                                 </div>
                             </Col>
                             <Col span={4} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', paddingLeft: '5px' }}>
-                                <QRCode type="svg" value={`https://gatex.schemaxtech.in/#/dc-email-detail-view/${props.dcId}`} />
+                                <QRCode type="svg" value={`https://gatepermit-be.bgc-bd.com/#/dc-email-detail-view/${props.dcId}`} />
                             </Col>
                         </Row>
                     </div>

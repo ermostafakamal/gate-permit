@@ -1286,7 +1286,7 @@ console.log(fileList,"fileList")
                     <Form.Item
                       name="poNumber"
                       label="Po Number"
-                      rules={[{ required: true, message: 'Po Number' }]}
+                      rules={[{ required: false, message: 'Po Number' }]}
                     >
                       <Input />
                     </Form.Item>

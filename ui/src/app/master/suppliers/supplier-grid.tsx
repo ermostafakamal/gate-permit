@@ -246,7 +246,7 @@ const SupplierGrid = () => {
             title={
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '8px' }}>
                      <SolutionOutlined style={{ fontSize: '24px', color: 'white' }} />
-                    <span style={{ color: 'white', fontWeight: 'bold' }}>Supplier Data</span>
+                    <span style={{ color: 'white', fontWeight: 'bold' }}>Buyer/Supplier Data</span>
                 </div>
 
             }
