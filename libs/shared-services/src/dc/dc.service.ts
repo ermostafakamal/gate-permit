@@ -6,6 +6,10 @@ export class DcService extends CommonAxiosServicePms {
     private DcController = '/dc';
 
 
+    async loginCheck(req: any): Promise<any> {
+        return this.axiosPostCall(this.DcController + '/loginCheck', req);
+      }
+
     async createDc(dto: DcReq): Promise<any> {
         return await this.axiosPostCall(this.DcController + '/createDc', dto);
 

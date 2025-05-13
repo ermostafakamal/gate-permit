@@ -24,7 +24,7 @@ const AddressForm = (props: AddressFormProps) => {
     const service = new AddressService;
     const [selectedAddressType, setSelectedAddressType] = useState(null);
     const [disable, setDisable] = useState<boolean>(false);
-    const authdata = JSON.parse(localStorage.getItem('userName'));
+    const authdata = JSON.parse(localStorage.getItem('authUser'));
 
     const handleAddressTypeChange = (value) => {
         setSelectedAddressType(value);
@@ -35,7 +35,7 @@ const AddressForm = (props: AddressFormProps) => {
     };
 
     useEffect(() => {
-        form.setFieldsValue({ createdUser: authdata?.userName })
+        form.setFieldsValue({ createdUser: authdata?.user?.userName })
     }, [])
 
 

@@ -48,7 +48,8 @@ const DCSecurityIn = () => {
   const [form] = Form.useForm();
   const { Option } = Select;
   const [responseData, setResponseData] = useState<any>([]);
-  const authdata = JSON.parse(localStorage.getItem('userName'));
+  const authdata = JSON.parse(localStorage.getItem('authUser'));
+  console.log(authdata,"authdata")
   const [page, setPage] = React.useState(1);
   const [searchText, setSearchText] = useState('');
   const [searchedColumn, setSearchedColumn] = useState('');
@@ -57,7 +58,7 @@ const DCSecurityIn = () => {
   const service = new DcService();
   const [unitsDrop, setUnitsDrop] = useState([])
   const [pageSize, setPageSize] = React.useState(10);
-
+console.log(responseData,"responseData")
   let navigate = useNavigate();
   useEffect(() => {
     getReceivedGatePassData();
@@ -65,9 +66,10 @@ const DCSecurityIn = () => {
   }, []);
 
   const getReceivedGatePassData = () => {
-    const unitValue = authdata?.unitId;
+    const unitValue = authdata?.user?.unitId;
+    console.log(unitValue,"11111111111111111111111")
     const req = { unitId: unitValue };
-    console.log(req);
+    console.log(req,"getSecurityInGatePass");
     service.getSecurityInGatePass(req).then((res: any) => {
       if (res.status) {
         setResponseData(res.data);
@@ -172,7 +174,7 @@ const DCSecurityIn = () => {
   });
 
   const securityIn = (rowData) => {
-    const authdata = JSON.parse(localStorage.getItem('userName'));
+    const authdata = JSON.parse(localStorage.getItem('authUser'));
     let status;
     console.log(authdata)
     if (rowData.toAddresser === 'supplier') {
@@ -187,7 +189,7 @@ const DCSecurityIn = () => {
     status = status;
     const dto = new SecurityCheckReq();
     dto.dcId = rowData.dcId;
-    dto.securityUser = authdata?.userName;
+    dto.securityUser = authdata?.user?.userName;
     dto.status = status;
     console.log(dto);
     service.securityCheckIn(dto)

@@ -34,8 +34,8 @@ const AddressGrid = () => {
 
 
     const updateAddress = (address: CreateAddressDto) => {
-        const authdata = JSON.parse(localStorage.getItem('userName'))
-        address.updatedUser = authdata.userName
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
+        address.updatedUser = authdata?.user?.userName
         console.log(address.updatedUser)
         service.updateAddress(address).then(res => {
             if (res.status) {

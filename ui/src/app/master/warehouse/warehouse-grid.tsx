@@ -233,8 +233,8 @@ const WarehouseGrid = () => {
     ]
 
     const updateWarehouse = (warehouse: CreateWarehouseDto) => {
-        const authdata = JSON.parse(localStorage.getItem('userName'))
-        warehouse.updatedUser = authdata.userName
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
+        warehouse.updatedUser =authdata?.user?.userName
         console.log(warehouse.updatedUser)
         service.updateWarehouse(warehouse).then(res => {
             if (res.status) {

@@ -27,10 +27,10 @@ const ItemForm = (props: ItemsFormProps) => {
 
 
 
-    const authdata = JSON.parse(localStorage.getItem('userName'))
+    const authdata = JSON.parse(localStorage.getItem('authUser'))
 
     useEffect(() => {
-        form.setFieldsValue({ createdUser: authdata?.userName });
+        form.setFieldsValue({ createdUser: authdata?.user?.userName });
         getAllItemType()
         getAllUom()
     }, [])

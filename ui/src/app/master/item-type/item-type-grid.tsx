@@ -204,8 +204,8 @@ const ItemTypeGrid = () => {
     ]
 
     const updateItemType = (warehouse: CreateItemTypeDto) => {
-        const authdata = JSON.parse(localStorage.getItem('userName'))
-        warehouse.updatedUser = authdata.userName
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
+        warehouse.updatedUser = authdata?.user?.userName
         console.log(warehouse.updatedUser)
         service.updateItemType(warehouse).then(res => {
             if (res.status) {

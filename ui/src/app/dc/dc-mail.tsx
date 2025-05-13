@@ -38,7 +38,7 @@ export const DcMail = (props: DcMailProps) => {
 
 
 
-    const authdata = JSON.parse(localStorage.getItem('userName'))
+    const authdata = JSON.parse(localStorage.getItem('authUser'))
 
 
     const acceptDc = (data) => {

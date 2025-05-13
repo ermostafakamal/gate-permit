@@ -15,7 +15,7 @@ const DCReceived = () => {
 
     const [form] = Form.useForm();
     const [responseData, setResponseData] = useState<any>([]);
-    const authdata = JSON.parse(localStorage.getItem('userName'));
+    const authdata = JSON.parse(localStorage.getItem('authUser'));
     const [page, setPage] = React.useState(1);
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
@@ -32,7 +32,7 @@ const DCReceived = () => {
     }, [])
 
     const getReceivedGatePassData = () => {
-        const unitValue = authdata?.unitId;
+        const unitValue = authdata?.user?.unitId;
         const req = { unitId: unitValue };
         console.log(req)
         service.getIntransAndCompleteGatePass(req).then((res: any) => {
@@ -116,7 +116,7 @@ const DCReceived = () => {
 
     const receivedDc = (rowData) => {
         const date = new Date();
-        const authdata = JSON.parse(localStorage.getItem('userName'))
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
         console.log(rowData, 'rowData')
         // const status = rowData.returnable ==='N' ? StatusEnum.CLOSED : StatusEnum.RECEIVED
         let status
@@ -135,7 +135,7 @@ const DCReceived = () => {
         console.log('Final Returned Date:', returnedDate);
 
         const dto = new ReceivedDcReq(rowData.dcId, AcceptableEnum.YES, status,
-            authdata?.userName,
+            authdata?.user?.userName,
             receivedDate,
             returnedDate
         )

@@ -18,11 +18,11 @@ const BuyerTeamForm = (props:buyerTeamFormProps) => {
     const service = new BuyerTeamService();
     const [form] = Form.useForm();
     let navigate = useNavigate()
-    const authdata = JSON.parse(localStorage.getItem('userName'))
+    const authdata = JSON.parse(localStorage.getItem('authUser'))
 
     useEffect(() => {
         console.log(`This is Auth data: ${authdata}`);
-        form.setFieldsValue({ createdUser: authdata?.userName });
+        form.setFieldsValue({ createdUser: authdata?.user?.userName });
     }, [])
 
     const onReset = () => {

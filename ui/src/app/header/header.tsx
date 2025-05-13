@@ -26,7 +26,7 @@ export const CommonHeader = (props: IProps) => {
   const navigate = useNavigate();
   const { token: { colorPrimary } } = useToken()
   const [dark, setDark] = useState(false)
-  const authdata = JSON.parse(localStorage.getItem('userName'))
+  const authdata = JSON.parse(localStorage.getItem('authUser'))
   const [loading, setLoading] = useState(true)
   // console.log(authdata,'authdata')
 
@@ -84,12 +84,12 @@ export const CommonHeader = (props: IProps) => {
     {
       key: '1',
       label: `User Name:
-      ${authdata?.userName}`
+      ${authdata?.user?.userName}`
     },
     {
       key: '2',
       label: `Unit:
-      ${authdata?.unitName}`
+      ${authdata?.user?.unitName}`
     },
     {
       key: '4',

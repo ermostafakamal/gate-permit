@@ -19,11 +19,11 @@ const WarehouseForm = (props:warehouseFormProps) => {
     const unitService = new UnitService();
     const [form] = Form.useForm();
     let navigate = useNavigate()
-    const authdata = JSON.parse(localStorage.getItem('userName'))
+    const authdata = JSON.parse(localStorage.getItem('authUser'))
 
     useEffect(() => {
         console.log(`This is Auth data: ${authdata}`);
-        form.setFieldsValue({ createdUser: authdata?.userName });
+        form.setFieldsValue({ createdUser: authdata?.user?.userName });
         unitService.getAllUnits().then((res) => {
             if (res) {
                 setUnit(res.data);

@@ -222,8 +222,8 @@ const ItemGrid = () => {
     }
 
     const updateItems = (items: ItemDto) => {
-        const authdata = JSON.parse(localStorage.getItem('userName'))
-        items.updatedUser = authdata.userName
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
+        items.updatedUser = authdata?.user?.userName
         console.log(items.updatedUser)
         service.updateItem(items).then(res => {
             if (res.status) {

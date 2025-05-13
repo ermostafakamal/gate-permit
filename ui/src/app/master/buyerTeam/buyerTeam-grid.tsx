@@ -265,8 +265,8 @@ const BuyerTeamGrid = () => {
 
 
     const updatebuyerTeam = (buyerTeam: BuyerTeameDto) => {
-        const authdata = JSON.parse(localStorage.getItem('userName'))
-        buyerTeam.updatedUser = authdata.userName
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
+        buyerTeam.updatedUser = authdata?.user?.userName
         console.log(buyerTeam.updatedUser)
         service.updateBuyer(buyerTeam).then(res => {
             if (res.status) {

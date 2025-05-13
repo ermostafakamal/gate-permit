@@ -48,7 +48,7 @@ export default function SecurityHeadReport() {
   const { RangePicker } = DatePicker  ;
   const [form] = Form.useForm();
   const [responseData, setResponseData] = useState<any>([]);
-  const authdata = JSON.parse(localStorage.getItem('userName'));
+  const authdata = JSON.parse(localStorage.getItem('authUser'));
   const [page, setPage] = React.useState(1);
   const [searchText, setSearchText] = useState('');
   const [searchedColumn, setSearchedColumn] = useState('');

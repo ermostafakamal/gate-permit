@@ -76,7 +76,7 @@ const DCForm = (props: DCFormProps) => {
   const [approval, setApproval] = useState<any>([]);
   const [addressData, setAddressData] = useState<any>([]);
   const [toAddressData, setToAddressData] = useState<any>([]);
-  const authdata = JSON.parse(localStorage.getItem('userName'));
+  const authdata = JSON.parse(localStorage.getItem('authUser'));
   const [loading, setLoading] = useState<boolean>(false);
   const [itemFiledList, setItemFieldList] = useState<any>([]);
   const [btnType, setBtnType] = useState<any>('Add');
@@ -124,7 +124,8 @@ console.log(fileList,"fileList")
   const navigate = useNavigate();
   let tableData: any[] = [];
 
-  console.log(JSON.parse(localStorage.getItem('userName')), 'pppppppp');
+
+  console.log(JSON.parse(localStorage.getItem('user')), 'pppppppp');
   console.log(authdata, 'authdata');
 
   useEffect(() => {
@@ -136,10 +137,10 @@ console.log(fileList,"fileList")
     getAllAddressByUnit();
     getAllItems();
     getAllEmployees();
-    form.setFieldsValue({ fromUnitId: authdata?.unitId });
-    form.setFieldsValue({ createdUser: authdata?.userName });
-    form.setFieldsValue({ requestedBy: authdata?.employeeId });
-    form.setFieldsValue({ departmentId: Number(authdata?.department) });
+    form.setFieldsValue({ fromUnitId: authdata?.user?.unitId });
+    form.setFieldsValue({ createdUser: authdata?.user?.userName });
+    form.setFieldsValue({ requestedBy: authdata?.user?.employeeId });
+    form.setFieldsValue({ departmentId: Number(authdata?.user?.department) });
   }, []);
   useEffect(() => {
     getGatePassData();
@@ -157,7 +158,7 @@ console.log(fileList,"fileList")
 
   }
   const getGatePassData = () => {
-    const unitValue = authdata?.unitId;
+    const unitValue = authdata?.user?.unitId;
     const req = { unitId: unitValue };
     dcService.getAllGatePass(req).then((res: any) => {
       if (res.status) {
@@ -171,7 +172,7 @@ console.log(fileList,"fileList")
 
   const getWarehouses = async () => {
     try {
-      const unitValue = authdata?.unitId;
+      const unitValue = authdata?.user?.unitId;
       const req = { unitId: unitValue };
       const res = await warehouseService.getAllWarehousesByUnit(req);
       const activeWarehouses = res.data.filter(
@@ -211,7 +212,7 @@ console.log(fileList,"fileList")
       });
   };
   const getAllAddressByUnit = () => {
-    const unitValue = authdata?.unitId;
+    const unitValue = authdata?.user?.unitId;
     const req = { unitId: unitValue };
     addressService
       .getAllAddressByUnit(req)
@@ -290,7 +291,7 @@ console.log(fileList,"fileList")
   };
 
   const getAllEmployees = () => {
-    const unitValue = authdata?.unitId;
+    const unitValue = authdata?.user?.unitId;
     const req = { unitId: unitValue };
     employeeService
       .getAllEmployeesByUnit(req)
@@ -876,7 +877,7 @@ console.log(fileList,"fileList")
                 >
                   {radioValue === 'unit'
                     ? units
-                      .filter((i) => i.id !== authdata?.unitId)
+                      .filter((i) => i.id !== authdata?.user?.unitId)
                       ?.map((unit) => (
                         <Option key={unit.id} value={unit.id}>
                           {unit.unitName}

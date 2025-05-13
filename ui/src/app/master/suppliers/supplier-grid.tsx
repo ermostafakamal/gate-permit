@@ -109,8 +109,8 @@ const SupplierGrid = () => {
         setSelectedSuppliers(viewData);
     }
     const updateSuppliers = (items: SupplierDto) => {
-        const authdata = JSON.parse(localStorage.getItem('userName'))
-        items.updatedUser = authdata.userName
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
+        items.updatedUser = authdata?.user?.userName
         console.log(items.updatedUser)
         service.updateSupplier(items).then(res => {
             if (res.status) {

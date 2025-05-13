@@ -2,7 +2,7 @@ import { Button, Card, Col, Divider, Form, Input, Modal, Row, Typography, messag
 import React, { useState } from 'react';
 import './login.css'
 import { useNavigate } from 'react-router-dom';
-import { UserManagementServices } from 'libs/shared-services';
+import { DcService, UserManagementServices } from 'libs/shared-services';
 import { LoginDto } from 'libs/shared-models';
 // import logo  from '../logo.jpeg';
 const { Text, Link, Title } = Typography;
@@ -16,29 +16,63 @@ export default function Login() {
     const [authState, setAuthState] = useState<any[]>([]);
     const navigate = useNavigate();
     const service = new UserManagementServices()
+    const dcService = new DcService()
     const [modalVisible , setModalVisible] = useState(false)
 
 
 
-    const onLogin = () => {
-        loginForm.validateFields().then((values) => {
-            const loginDto = new LoginDto(values.username, values.password)
-            service.login(loginDto).then((res) => {
-                if (res.status) {
-                    localStorage.setItem('userName', JSON.stringify(res.data))
-                    console.log( JSON.stringify(res.data), 'log')
-                    setAuthState([{ userName: values.username, isAuthenticated: true }]);
-                    console.log(setAuthState, 'setAuthState')
-                    message.success(res.internalMessage)
-                    // navigate('/dc-view')
-                    navigate('/')
-                } else {
-                    message.error(res.internalMessage)
-                }
-            })
+                      // const onLogin = () => {
+                      //     loginForm.validateFields().then((values) => {
+                      //         const loginDto = new LoginDto(values.userName, values.password)
+                      //         dcService.loginCheck(loginDto).then((res) => {
+                      //             if (res.status) {
+                      //               service.getAllUsers()
+                      //                 localStorage.setItem('userName', JSON.stringify(res.data))
+                      //                 console.log( JSON.stringify(res.data), 'log')
+                      //                 setAuthState([{ userName: values.userName, isAuthenticated: true }]);
+                      //                 console.log(setAuthState, 'setAuthState')
+                      //                 message.success(res.internalMessage)
+                      //                 // navigate('/dc-view')
+                      //                 navigate('/')
+                      //             } else {
+                      //                 message.error(res.internalMessage)
+                      //             }
+                      //         })
 
-        })
-    }
+                      //     })
+                      // }
+
+                      const onLogin = async () => {
+                        const values = loginForm.getFieldsValue(); // Get values directly, without validation
+                    
+                        const loginDto = new LoginDto(values.userName, values.password);
+                    
+                        try {
+                            const res = await dcService.loginCheck(loginDto);
+                    
+                            if (res.status) {
+                                const users = await service.getAllUsers();
+                    
+                                // Check if the username from login matches any user from getAllUsers()
+                                const userMatch = users.find(user => user.userName === values.userName);
+                    
+                                if (userMatch) {
+                                    localStorage.setItem('userName', JSON.stringify(res.data));
+                                    setAuthState([{ userName: values.userName, isAuthenticated: true }]);
+                                    message.success(res.internalMessage);
+                                    navigate('/');
+                                } else {
+                                    message.error("Authenticated user not found in user list.");
+                                }
+                            } else {
+                                message.error(res.internalMessage);
+                            }
+                        } catch (error) {
+                            console.error("Login error:", error);
+                            message.error("An error occurred during login.");
+                        }
+                    };
+                    
 
 
   const showModal = () => {

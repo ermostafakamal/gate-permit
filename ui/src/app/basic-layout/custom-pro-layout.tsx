@@ -244,7 +244,7 @@ export const CustomProLayout = (props: CustomProLayoutProps) => {
   const [pathname, setPathname] = useState(location.pathname);
   const [dark, setDark] = useState(false);
   const [sideBar, setSideBar] = useState(true);
-  const authdata = JSON.parse(localStorage.getItem('userName'))
+  const authdata = JSON.parse(localStorage.getItem('authUser'))
   const [collapsed, setCollapsed] = useState(true);
 
   const navigate = useNavigate();

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req, Res, UploadedFile, UseInterceptors } from "@nestjs/common";
+import { BadRequestException, Body, Controller, Get, InternalServerErrorException, Post, Req, Res, UnauthorizedException, UploadedFile, UseInterceptors } from "@nestjs/common";
 import { ApplicationExceptionHandler } from "libs/backend-utils/src/lib/libs/application-exception-handler";
 import { DcService } from "./dc.service";
 import { CommonResponse } from "libs/shared-models/src/common";
@@ -10,15 +10,94 @@ import { FileInterceptor } from "@nestjs/platform-express";
 import { diskStorage } from "multer";
 import { extname, join } from "path";
 import * as fs from 'fs';
-import { DcIdReq } from "libs/shared-models";
+import { DcIdReq, LoginDto } from "libs/shared-models";
+import { LdapService } from "./auth-service";
 
 @Controller("dc")
 export class DcController {
-  applicationExceptionHandler: any;
+
   constructor(
     private readonly dcService: DcService ,
-    private readonly mailService : MailerService
+    private readonly mailService : MailerService,
+    private readonly ldapService : LdapService,
+    private readonly applicationExceptionHandler: ApplicationExceptionHandler
   ) { }
+
+  @Post('login')
+  @ApiBody({ type: LoginDto })
+  async login(@Body() dto: any) {
+    const { userName, password } = dto;
+
+    if (!userName || !password) {
+      throw new BadRequestException('Username and password are required');
+    }
+
+    try {
+      const user = await this.ldapService.authenticate(userName, password);
+      console.log(user,'userrrr')
+
+      if (!user) {
+        throw new CommonResponse(false,0,'User not found or invalid credentials');
+      }
+
+      return {
+        message: '✅ Authentication successful',
+        user,
+      };
+    } catch (error) {
+      console.error('❌ LDAP Auth Error:', error.message);
+
+      if (error instanceof UnauthorizedException || error instanceof BadRequestException) {
+        throw error;
+      }
+
+      throw new InternalServerErrorException(error.message || 'LDAP authentication failed');
+    }
+  }
+
+
+  @Post('loginCheck')
+  @ApiBody({ type: LoginDto })
+  async loginCheck(@Body() dto: any) {
+    const { userName, password } = dto;
+
+    if (!userName || !password) {
+      throw new BadRequestException('Username and password are required');
+    }
+
+    try {
+      const user = await this.ldapService.loginCheck(userName, password);
+      console.log(user,'userrrr')
+
+      if (!user) {
+        throw new CommonResponse(false,0,'User not found or invalid credentials');
+      }
+
+      return {
+        message: '✅ Authentication successful',
+        user,
+      };
+    } catch (error) {
+      console.error('❌ LDAP Auth Error:', error.message);
+
+      if (error instanceof UnauthorizedException || error instanceof BadRequestException) {
+        throw error;
+      }
+
+      throw new InternalServerErrorException(error.message || 'LDAP authentication failed');
+    }
+  }
+
+
+  @Post('/fetchDataFromAD')
+  async fetchDataFromAD(): Promise<any> {
+    try {
+      return await this.ldapService.fetchDataFromAD();
+    } catch (err) {
+      return this.applicationExceptionHandler.returnException(CommonResponse, err);
+    }
+  }
+
 
   @Post('/createDc')
   async createDc(@Body() dto: any, isUpdate: boolean = false): Promise<CommonResponse> {

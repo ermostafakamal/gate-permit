@@ -21,7 +21,7 @@ const DCApprovalGrid = () => {
     const [drawerVisible, setDrawerVisible] = useState(false);
     const [selectedAddress, setSelectedAddress] = useState<any>(undefined);
     const [mailLoading, setMailLoading] = useState<boolean>(false);
-    const authdata = JSON.parse(localStorage.getItem('userName'))
+    const authdata = JSON.parse(localStorage.getItem('authUser'))
     const [user, setUser] = useState<any>([]);
     const searchInput = useRef(null);
     const mailService = new EmailService()
@@ -43,7 +43,7 @@ const DCApprovalGrid = () => {
         const email = rec.emailId
         const dcNumber = rec.dcNumber
         console.log(email, 'email')
-        const approvedBy = authdata?.userName
+        const approvedBy = authdata?.user?.userName
         const currentDate = new Date();
         const approvedDate = moment(currentDate).format('YYYY-MM-DD')
         const fromUnit = rec.fromUnit
@@ -55,7 +55,7 @@ const DCApprovalGrid = () => {
 
         const dto: AcceptReq = {
             isAccepted: AcceptableEnum.YES,
-            acceptedUser: authdata?.employeeId,
+            acceptedUser: authdata?.user?.employeeId,
             dcId: Number(rec.dcId),
             status: StatusEnum.SENT_FOR_SECURITY_CHECK,
         };
@@ -78,7 +78,7 @@ const DCApprovalGrid = () => {
         const email = rec.emailId
         const dcNumber = rec.dcNumber
         console.log(email, 'email')
-        const approvedBy = authdata?.userName
+        const approvedBy = authdata?.user?.userName
         const currentDate = new Date();
         const approvedDate = moment(currentDate).format('YYYY-MM-DD')
         const fromUnit = rec.fromUnit
@@ -90,7 +90,7 @@ const DCApprovalGrid = () => {
         const dto: RejectDcReq = {
             dcId: Number(rec.dcId),
             isAccepted: AcceptableEnum.REJECT,
-            acceptedUser: authdata.employeeId,
+            acceptedUser: authdata?.user?.employeeId,
             status: StatusEnum.REJECTED,
         };
         // console.log(dto);
@@ -107,7 +107,7 @@ const DCApprovalGrid = () => {
     };
 
     const getGatePassData = () => {
-        const unitValue = authdata?.unitId;
+        const unitValue = authdata?.user?.unitId;
         const req = { unitId: unitValue };
         service.getAllGatePass(req).then((res: any) => {
             if (res.status) {
@@ -139,8 +139,8 @@ const DCApprovalGrid = () => {
 
 
     const update = (dto: AssignReq) => {
-        const authdata = JSON.parse(localStorage.getItem('userName'))
-        dto.updatedUser = authdata?.userName,
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
+        dto.updatedUser = authdata?.user?.userName,
             dto.status = StatusEnum.SENT_FOR_APPROVAL,
             dto.isAssignable = AcceptableEnum.YES,
             dto.assignBy = form.getFieldValue('assignBy')

@@ -17,7 +17,7 @@ import './login-component.css';
 
 import axios from "axios";
 import { LoginDto } from "libs/shared-models";
-import { UserManagementServices } from "libs/shared-services";
+import { DcService, UserManagementServices } from "libs/shared-services";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useIAMClientState } from "../iam-client";
@@ -27,6 +27,10 @@ interface LocationState {
     from: { pathname: string };
   }
 
+  type AuthState = {
+    userName: string;
+    isAuthenticated: boolean;
+  };
 
 const LoginComponent = () => {
     // const {dispatch}=useIAMClientState()
@@ -37,7 +41,13 @@ const LoginComponent = () => {
     const location = useLocation();
     const [loginForm] = Form.useForm()
     const service = new UserManagementServices()
-    const [authState, setAuthState] = useState<any[]>([]);
+    const [authState, setAuthState] = useState<any>([])
+    const dcService = new DcService()
+
+    useEffect(() => {
+        console.log("authState updated:", authState);
+    }, [authState]);
+    
 
     axios.interceptors.request.use(request => {
         setLoad(true);
@@ -53,15 +63,29 @@ const LoginComponent = () => {
     });
 
 
-    const loggedInUser = JSON.parse(localStorage.getItem("user"));
-    console.log(loggedInUser)
-    useEffect(() => {
+    // const loggedInUser = JSON.parse(localStorage.getItem("userName"));
+    // console.log(loggedInUser)
+    // useEffect(() => {
 
-        if (loggedInUser) {
-            // setTimeout(() => setLoading(false), 1000)
-            setUser(loggedInUser);
-        }
-    }, []);
+    //     if (loggedInUser) {
+    //         // setTimeout(() => setLoading(false), 1000)
+    //         setUser(loggedInUser);
+    //     }
+    // }, []);
+
+    // useEffect(() => {
+    //     const storedUser = localStorage.getItem("userName");
+    
+    //     if (storedUser) {
+    //         try {
+    //             const parsedUser = JSON.parse(storedUser);
+    //             setUser(parsedUser);
+    //         } catch (err) {
+    //             console.error("Failed to parse stored user:", err);
+    //             localStorage.removeItem("userName"); // optional cleanup
+    //         }
+    //     }
+    // }, []);
 
     // login the user
     // const handleSubmit = async (values) => {
@@ -126,16 +150,40 @@ const LoginComponent = () => {
     // };
 
 
+    // const handleSubmit = () => {
+    //     loginForm.validateFields().then((values) => {
+    //         const loginDto = new LoginDto(values.username, values.password)
+    //         service.login(loginDto).then((res) => {
+    //             if (res.status) {
+    //                 localStorage.setItem('userName', JSON.stringify(res.data));
+                    
+    //                 localStorage.setItem('helpxUserName', values.username)
+    //                 console.log( JSON.stringify(res.data), 'log')
+    //                 setAuthState([{ userName: values.username, isAuthenticated: true }]);
+    //                 console.log(setAuthState, 'setAuthState')
+    //                 message.success(res.internalMessage)
+    //                 navigate('/dc-view')
+    //                 // navigate('/')
+    //             } else {
+    //                 message.error(res.internalMessage)
+    //             }
+    //         })
+
+    //     })
+    // }
+
     const handleSubmit = () => {
         loginForm.validateFields().then((values) => {
-            const loginDto = new LoginDto(values.username, values.password)
-            service.login(loginDto).then((res) => {
-                if (res.status) {
-                    localStorage.setItem('userName', JSON.stringify(res.data));
+            const loginDto = new LoginDto(values.userName, values.password)
+            dcService.loginCheck(loginDto).then((res) => {
+                if (res.user) {
+                    localStorage.setItem('authUser', JSON.stringify(res.user));
                     
-                    localStorage.setItem('helpxUserName', values.username)
-                    console.log( JSON.stringify(res.data), 'log')
-                    setAuthState([{ userName: values.username, isAuthenticated: true }]);
+                    console.log( JSON.stringify(res.user), 'log')
+                    setAuthState({
+                        isAuthenticated: true,
+                        user: res.user
+                    });;
                     console.log(setAuthState, 'setAuthState')
                     message.success(res.internalMessage)
                     navigate('/dc-view')
@@ -147,8 +195,10 @@ const LoginComponent = () => {
 
         })
     }
-
-
+    
+    
+ 
+    
 
     // const handleSubmit = async (values: any) => {
     //     try {
@@ -321,7 +371,7 @@ const LoginComponent = () => {
                                     onFinish={handleSubmit}>
                                     <Col span={24}>
                                         <Form.Item
-                                            name='username'
+                                            name='userName'
                                             rules={[
                                                 {
                                                     required: true,

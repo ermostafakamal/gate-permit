@@ -23,7 +23,7 @@ const SupplierForm = (props:SupplierFormProps) => {
     const [form] = Form.useForm();
     const service = new SupplierService();
     const navigate = useNavigate();
-    const authdata = JSON.parse(localStorage.getItem('userName'));
+    const authdata = JSON.parse(localStorage.getItem('authUser'));
     const [disable, setDisable] = useState<boolean>(false);
     console.log(authdata)
 
@@ -32,7 +32,7 @@ const SupplierForm = (props:SupplierFormProps) => {
     };
 
     useEffect(() => {
-        form.setFieldsValue({createdUser:authdata?.userName})
+        form.setFieldsValue({createdUser:authdata?.user?.userName})
     }, [])
 
 

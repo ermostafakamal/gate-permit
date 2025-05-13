@@ -15,7 +15,7 @@ export default function BasicLayout() {
     const [subMenu, setSubmenu] = useState<string[]>([]);
     const navigate = useNavigate();
     type MenuItem = Required<MenuProps>['items'][number];
-    const authdata = JSON.parse(localStorage.getItem('userName'))
+    const authdata = JSON.parse(localStorage.getItem('authUser'))
      
     // console.log(authdata)
 

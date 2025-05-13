@@ -66,7 +66,7 @@ const DCGrid = () => {
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<any>(undefined);
   const [mailLoading, setMailLoading] = useState<boolean>(false);
-  const authdata = JSON.parse(localStorage.getItem('userName'));
+  const authdata = JSON.parse(localStorage.getItem('authUser'));
   const [user, setUser] = useState<any>([]);
   const searchInput = useRef(null);
   const mailService = new EmailService();
@@ -199,7 +199,7 @@ const DCGrid = () => {
     form.resetFields();
   };
   const getGatePassData = () => {
-    const unitValue = authdata?.unitId;
+    const unitValue = authdata?.user?.unitId;
     const req = { unitId: unitValue };
     service.getAllGatePass(req).then((res: any) => {
       if (res.status) {
@@ -209,7 +209,7 @@ const DCGrid = () => {
   };
 
   const getAllGatePassReturnableData = () => {
-    const unitValue = authdata?.unitId;
+    const unitValue = authdata?.user?.unitId;
     const req = { unitId: unitValue };
     service.getAllGatePassReturnable(req).then((res: any) => {
       if (res.status) {
@@ -238,8 +238,8 @@ const DCGrid = () => {
 
   const update = async (dto: AssignReq,) => {
     const data = await service.getDcStatusId({ dcId: dto.dcId });
-    const authdata = JSON.parse(localStorage.getItem('userName'));
-    dto.updatedUser = authdata?.userName;
+    const authdata = JSON.parse(localStorage.getItem('authUser'));
+    dto.updatedUser = authdata?.user?.userName;
     const status = data.data.status
     if (status == StatusEnum.ASSIGN_TO_APPROVAL) {
       dto.status = StatusEnum.HR_APPROVAL_PENDING;
@@ -493,7 +493,7 @@ const DCGrid = () => {
   };
 
 
-  const userUnitName = authdata?.unitName;
+  const userUnitName = authdata?.user?.unitName;
 
   const columnsSkelton1: any = [
     {

@@ -24,7 +24,7 @@ export function ApprovedUserForm(props: ApprovedUserFormProps) {
   const [isUpdateImg, setIsUpdateImg] = useState('')
   const [disable, setDisable] = useState<boolean>(false);
   const [employee, setEmployee] = useState<any>([]);
-  const authdata = JSON.parse(localStorage.getItem('userName'))
+  const authdata = JSON.parse(localStorage.getItem('authUser'))
   const employeeService = new EmployeeService();
   const service = new BuyerTeamService();
   const [buyersTeamData , setBuyerTeamData] = useState([])
@@ -43,7 +43,7 @@ export function ApprovedUserForm(props: ApprovedUserFormProps) {
   useEffect(() => {
     getAllEmployees();
     getAllbuyerTeam();
-    form.setFieldsValue({ createdUser: authdata?.userName })
+    form.setFieldsValue({ createdUser: authdata?.user?.userName })
   }, [])
   const getAllEmployees = () => {
     employeeService.getAllEmployees().then(res => {

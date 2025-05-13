@@ -207,8 +207,8 @@ const UomGrid = () => {
     ]
 
     const updateUom = (warehouse: CreateUomDto) => {
-        const authdata = JSON.parse(localStorage.getItem('userName'))
-        warehouse.updatedUser = authdata.userName
+        const authdata = JSON.parse(localStorage.getItem('authUser'))
+        warehouse.updatedUser = authdata?.user?.userName
         console.log(warehouse.updatedUser)
         service.updateUom(warehouse).then(res => {
             if (res.status) {
