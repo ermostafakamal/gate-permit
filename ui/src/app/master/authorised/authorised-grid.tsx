@@ -169,6 +169,15 @@ export default function ApproverGrid() {
           border: 0,
           color: '#fff',
         }}
+        extra={
+          (
+              <Link to="/approval-user-from">
+                  <span style={{ color: "white" }}>
+                      <Button>Create </Button>{" "}
+                  </span>
+              </Link>
+          )
+}
       >
         <Table
           rowKey={(record) => record.key}

@@ -416,7 +416,7 @@ const menus = menuData.sort((a,b) => a.orderId - b.orderId);
               <OnlineStatus>
                 <span style={{ color: !dark ? '#ffffff' : '#001529' }}>
                   {/* {IAMClientAuthContext?.user?.userName} */}
-                  {authdata?.userName}
+                  {authdata?.user?.userName?.split('@')[0]}
                 </span>
               </OnlineStatus>
             ),
@@ -427,12 +427,12 @@ const menus = menuData.sort((a,b) => a.orderId - b.orderId);
                     items: [
                       {
                         key: 'Name',
-                        label: `Name: ${authdata?.userName}`,
+                        label: `Name: ${authdata?.user?.userName?.split('@')[0]}`,
                       },
-                      {
-                        key: 'Unit',
-                        label: `Unit: ${authdata?.unitName}`,
-                      },
+                      // {
+                      //   key: 'Unit',
+                      //   label: `Unit: ${authdata?.unitName}`,
+                      // },
                       {
                         key: 'logout',
                         icon: <LogoutOutlined />,

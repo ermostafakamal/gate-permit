@@ -419,6 +419,8 @@ const DCApprovalGrid = () => {
                 if (status === 'CLOSED') color = 'gray';
                 if (status === 'SENT FOR SECURITY CHECK IN') color = 'orange';
                 if (status === 'SENT FOR SECURITY RE CHECK IN') color = 'orange';
+                if (status === 'HOD APPROVAL PENDING') color = 'blue';
+                if (status === 'HR APPROVAL PENDING') color = 'blue';
 
 
                 const tagStyle: React.CSSProperties = {
@@ -504,6 +506,7 @@ const DCApprovalGrid = () => {
         setPageSize(pagination.pageSize);
     }
 
+    const pendingStatuses = ["SENT FOR APPROVAL", "HOD APPROVAL PENDING", "HR APPROVAL PENDING"];
 
     return (
         <Card
@@ -514,7 +517,7 @@ const DCApprovalGrid = () => {
             }
             headStyle={{ backgroundColor: '#047595', color: 'black' }}>
 
-            <Table columns={columnsSkelton} dataSource={responseData.filter(item => item.status === "SENT FOR APPROVAL")}   pagination={{
+            <Table columns={columnsSkelton} dataSource={responseData.filter(item => pendingStatuses.includes(item.status))}   pagination={{
                     current: page,
                     pageSize: pageSize,
                     showSizeChanger: true,
