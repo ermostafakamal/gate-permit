@@ -548,10 +548,10 @@ console.log(fileList,"fileList")
       }, 0);
       const newTotalQty = currentTotalQty + qty;
 
-      if (qty > 50 || newTotalQty > 50) {
-        setAddVisible(true);
-        return message.info('Qty will not exceed 50');
-      }
+      // if (qty > 50 || newTotalQty > 50) {
+      //   setAddVisible(true);
+      //   return message.info('Qty will not exceed 50');
+      // }
     }
 
     const amount = (qty * rate).toFixed(2);
@@ -1415,7 +1415,7 @@ console.log(fileList,"fileList")
                     <Form.Item
                       name="poNumber"
                       label="Po Number"
-                      rules={[{ required: true, message: 'Po Number' }]}
+                      rules={[{ message: 'Po Number' }]}
                     >
                       <Input />
                     </Form.Item>
