@@ -77,7 +77,7 @@ export class LdapService {
         const searchBase = 'DC=bgc-bd,DC=com';
         const samAccount = userName.split('@')[0]; 
         const filter = `(userPrincipalName=${userName})`; // more reliable than CN
-        const attributes = ['*']; // or ['*'] for all
+        const attributes= ['sAMAccountName', 'mail', 'department','physicalDeliveryOfficeName','distinguishedName'];
     
         console.log('🔍 LDAP Search Parameters:');
         console.log(`Base DN: ${searchBase}`);

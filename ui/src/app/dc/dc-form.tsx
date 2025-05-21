@@ -46,7 +46,7 @@ import {
 } from 'libs/shared-services';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import BGlogo from '../../../../ui/src/app/basic-layout/BGlogo.jpeg';
+import BGlogo from '../../../../ui/src/app/common/iam-client-react/login-component-images/SBG-Logo.png';
 
 const { Option } = Select;
 
@@ -419,7 +419,7 @@ console.log(fileList,"fileList")
       },
     },
     {
-      title: 'Po Number',
+      title: 'Reference Number (PO /SO)',
       dataIndex: 'poNumber',
       render: (text, record) => {
         return <>{record.poNumber ? record.poNumber : '-'}</>;
@@ -646,6 +646,9 @@ console.log(fileList,"fileList")
     <Card
   title={
     <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+       <span>
+      <Button onClick={() => navigate('/dc-view')}>Back</Button>
+      </span>
       <span style={{ color: 'white', flex: 1, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <LockOutlined style={{ fontSize: '24px', color: 'white', marginRight: '8px' }} />
         Gate Pass Form
@@ -662,9 +665,6 @@ console.log(fileList,"fileList")
           marginLeft: 'auto',  // Pushes the image to the far right
         }}
       />
-      <span>
-      <Button onClick={() => navigate('/dc-view')}>Back</Button>
-    </span>
     </div>
   }
   style={{ textAlign: 'center' }}
@@ -1228,7 +1228,7 @@ console.log(fileList,"fileList")
                       name="itemCode"
                       label="Item Code"
                       rules={[
-                        { required: true, message: 'Item Code required' },
+                        { message: 'Item Code required' },
                       ]}
                     >
                       <Input />
@@ -1285,8 +1285,8 @@ console.log(fileList,"fileList")
                   <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
                     <Form.Item
                       name="poNumber"
-                      label="Po Number"
-                      rules={[{ required: false, message: 'Po Number' }]}
+                      label="Reference Number (PO /SO)"
+                      rules={[{ message: 'Reference Number (PO /SO)' }]}
                     >
                       <Input />
                     </Form.Item>
@@ -1339,7 +1339,7 @@ console.log(fileList,"fileList")
                       name="itemCode"
                       label="Item Code"
                       rules={[
-                        { required: true, message: 'Item Code is required' },
+                        { message: 'Item Code is required' },
                       ]}
                     >
                       <Select
@@ -1414,8 +1414,8 @@ console.log(fileList,"fileList")
                   <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 4 }} lg={{ span: 4 }} xl={{ span: 4 }}>
                     <Form.Item
                       name="poNumber"
-                      label="Po Number"
-                      rules={[{ message: 'Po Number' }]}
+                      label="Reference Number (PO /SO)"
+                      rules={[{ message: 'Reference Number (PO /SO)' }]}
                     >
                       <Input />
                     </Form.Item>

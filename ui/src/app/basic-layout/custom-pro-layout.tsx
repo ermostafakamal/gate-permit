@@ -39,6 +39,7 @@ import userIcon from './user.jpg';
 
 import { faGraduationCap } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import BGlogo from '../../../../ui/src/app/common/iam-client-react/login-component-images/SBG-Logo.png';
 
 const { useToken } = theme;
 /* eslint-disable-next-line */
@@ -372,7 +373,21 @@ const menus = menuData.sort((a,b) => a.orderId - b.orderId);
       >
         <ProLayout
           title=""
-          logo={<img src={dark ? Asset : Asset} />}
+          logo={
+            <img
+              src={dark ? BGlogo : BGlogo}
+              alt="Logo"
+              style={{
+                height: 40,
+                padding: '5px',
+                backgroundColor: '#fff',
+                borderRadius: '8px',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
+                objectFit: 'contain',
+              }}
+            />
+          }
+          
           collapsed={collapsed} // Link collapsed state
           onCollapse={(value) => setCollapsed(value)} // Sync manual collapses
           locale="en-US"

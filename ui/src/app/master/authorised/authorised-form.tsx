@@ -241,7 +241,7 @@ export function ApprovedUserForm(props: ApprovedUserFormProps) {
                     <Input placeholder="Enter Email Id " />
                   </Form.Item>
                 </Col>
-                <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 5 }} lg={{ span: 6 }} xl={{ span: 10 }}>
+                {/* <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 5 }} lg={{ span: 6 }} xl={{ span: 10 }}>
                   <Form.Item name='buyersTeam' label='Users Buyers Team'
                     rules={[{
                       required: true,
@@ -260,12 +260,9 @@ export function ApprovedUserForm(props: ApprovedUserFormProps) {
                           </Option>
                         )
                       })}
-                      {/* <Option  value={'eddie'} >{'Eddie Buyer'}</Option>
-                      <Option  value={'denim'} >{'H & M denim'}</Option>
-                      <Option  value={'nonDenim'} >{'H & M NonDenim'}</Option> */}
                     </Select>
                   </Form.Item>
-                </Col>
+                </Col> */}
                 <Col xs={{ span: 24 }} sm={{ span: 24 }} md={{ span: 5 }} lg={{ span: 6 }} xl={{ span: 12 }}>
                   <Form.Item name="sigImageName" label='Signature Image(Upload the image in landscape)'
                    rules={[{

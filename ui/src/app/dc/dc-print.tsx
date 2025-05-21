@@ -10,7 +10,7 @@ import './dc-print.css';
 import sign from '../../../../ui/src/assets/WhatsApp Image 2023-12-14 at 12-8731.jpeg'
 import Asset from '../../app/common/iam-client-react/login-component/images/gate permitAsset 740.png';
 import { numberToWords } from "amount-to-words";
-import BGlogo from '../../../../ui/src/app/basic-layout/BGlogo.jpeg';
+import BGlogo from '../../../../ui/src/app/common/iam-client-react/login-component-images/SBG-Logo.png';
 export interface DcPrintProps {
     dcId: any
     // printDc: () => void
@@ -149,7 +149,7 @@ export function DcPrint(props: DcPrintProps) {
                                 </div>
                             </Col>
                             <Col span={4} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', paddingLeft: '5px' }}>
-                                <QRCode type="svg" value={`https://gatepermit-be.bgc-bd.com/#/dc-email-detail-view/${props.dcId}`} />
+                                <QRCode type="svg" value={`https://gatepermit.bgc-bd.com/#/dc-email-detail-view/${props.dcId}`} />
                             </Col>
                         </Row>
                     </div>
@@ -236,7 +236,7 @@ export function DcPrint(props: DcPrintProps) {
                             <th
                                 colSpan={1}
                                 className={'ta-b'}>
-                                PO Number
+                                Reference Number (PO /SO)
                             </th>
                             <th
                                 colSpan={1}

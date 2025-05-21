@@ -168,7 +168,7 @@ export const DcDetailsView = (props: DcViewProps) => {
       hideOnSm: true,
     },
     {
-      title: 'PO Number',
+      title: 'Reference Number (PO /SO)',
       key: 'PO Number',
       dataIndex: 'poNumber',
       align: 'right',

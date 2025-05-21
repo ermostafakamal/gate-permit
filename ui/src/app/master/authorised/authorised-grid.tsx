@@ -116,15 +116,15 @@ export default function ApproverGrid() {
         style: { backgroundColor: '#047595', color: 'white' },
       }),
     },
-    {
-      title: 'Buyer Team',
-      dataIndex: 'buyerTeam',
-      ...getColumnSearchProps('buyerTeam', 'Buyer Id'),
-      onHeaderCell: () => ({
-        style: { backgroundColor: '#047595', color: 'white' },
-      }),
-      render: (text) => text ? text : '-'
-    },
+    // {
+    //   title: 'Buyer Team',
+    //   dataIndex: 'buyerTeam',
+    //   ...getColumnSearchProps('buyerTeam', 'Buyer Id'),
+    //   onHeaderCell: () => ({
+    //     style: { backgroundColor: '#047595', color: 'white' },
+    //   }),
+    //   render: (text) => text ? text : '-'
+    // },
     // {
     //     title: 'Actions',
     //     dataIndex: 'actions',

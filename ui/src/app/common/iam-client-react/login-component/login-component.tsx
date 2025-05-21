@@ -21,7 +21,7 @@ import { DcService, UserManagementServices } from "libs/shared-services";
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useIAMClientState } from "../iam-client";
-import SchemaxLogo from '../login-component-images/schemax-logo.png';
+import SchemaxLogo from '../login-component-images/Gate-Permit.png';
 
 interface LocationState {
     from: { pathname: string };
@@ -269,7 +269,7 @@ const LoginComponent = () => {
                         <img src={SchemaxLogo} alt="/" style={{ height: "57px" }} />
                     </Col>
                     <Col xs={8} sm={8} md={8} lg={8} xl={8} style={{ display: 'flex', justifyContent: 'center', marginTop: '-10px' }}>
-                        <img src={SchemaxLogoWhite1} alt="/" style={{ height: "57px" }} />
+                        <img src={SchemaxLogo} alt="/" style={{ height: "57px" }} />
                     </Col>
                     <Col xs={8} sm={8} md={8} lg={8} xl={8} style={{ display: 'flex', justifyContent: 'end' }}>
                         <a href="tel:+919014375798" >
@@ -347,17 +347,17 @@ const LoginComponent = () => {
                             border: 'none', width: "300px", height: "600px",
                         }}>
                             <Row style={{ display: 'flex', justifyContent: 'center', marginTop: '1.4rem' }}>
-                                <img src={assetpic} alt="/"
+                                <img src={SchemaxLogo} alt="/"
                                     style={{
                                         width: "45%",
                                     }} />
                             </Row>
-                            <Row style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
-                                <img src={assetname} alt="/" style={{
+                            {/* <Row style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
+                                <img src={SchemaxLogo} alt="/" style={{
                                     height: "2.5rem",
                                     marginBottom: '10px'
                                 }} />
-                            </Row>
+                            </Row> */}
                             <div className="logo">
 
 
