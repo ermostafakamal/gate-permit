@@ -98,7 +98,7 @@ export class LdapService {
             {
               filter: '(&(objectCategory=person)(objectClass=user)(department=*))',
   scope: 'sub',
-  attributes: ['sAMAccountName', 'mail', 'department'],
+  attributes: ['sAMAccountName', 'mail', 'department','physicalDeliveryOfficeName','distinguishedName'],
   paged: {
     pageSize: 1000,
     pagePause: false,
@@ -140,7 +140,7 @@ export class LdapService {
                 }
               
                 const grouped = this.groupUsersByDepartment(entries);
-                resolve(grouped); // Return grouped result instead of single user
+                resolve(entries); // Return grouped result instead of single user
               });
     
               res.on('error', (err) => {

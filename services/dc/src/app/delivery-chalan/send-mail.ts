@@ -51,7 +51,7 @@ export class MailerService {
       ],
     };
     const sendMail = await this.transporter.sendMail({
-      from: '"DXM BOT" <no-reply@shahi.co.in>',
+      from: 'gatepermit@bgc-bd.com',
       to: req.to,
       cc: req.ccMails.split(','),
       subject: req.subject ,
@@ -82,7 +82,7 @@ export class MailerService {
     try{
       await this.logError(req.subject)
       const sendDcMail = await this.transporter.sendMail({
-        from: '"GATE PASS" <no-reply@shahi.co.in>',
+        from: '"gatepermit@bgc-bd.com',
         to: req.to,
         dcNo:req.dcNo,
         subject: req.subject,

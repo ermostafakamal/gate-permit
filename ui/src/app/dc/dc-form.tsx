@@ -140,7 +140,7 @@ console.log(fileList,"fileList")
     form.setFieldsValue({ fromUnitId: authdata?.user?.unitId });
     form.setFieldsValue({ createdUser: authdata?.user?.userName });
     form.setFieldsValue({ requestedBy: authdata?.user?.employeeId });
-    form.setFieldsValue({ departmentId: Number(authdata?.user?.department) });
+    // form.setFieldsValue({ departmentId: Number(authdata?.user?.department) });
   }, []);
   useEffect(() => {
     getGatePassData();
@@ -196,7 +196,7 @@ console.log(fileList,"fileList")
     }
   }, [
     form.getFieldValue('addresserNameId'),
-    form.getFieldValue('toDepartmentId'),
+    // form.getFieldValue('toDepartmentId'),
   ]);
 
   const getUnits = () => {
@@ -875,28 +875,28 @@ console.log(fileList,"fileList")
                     getAllToAddressByUnit(radioValue)
                   }
                 >
-                  {radioValue === 'unit'
-                    ? units
-                      .filter((i) => i.id !== authdata?.user?.unitId)
-                      ?.map((unit) => (
-                        <Option key={unit.id} value={unit.id}>
-                          {unit.unitName}
-                        </Option>
-                      ))
-                    : radioValue === 'buyer'
-                      ? buyers?.map((buyer) => (
-                        <Option key={buyer.supplierId} value={buyer.supplierId}>
-                          {buyer.supplierName}
-                        </Option>
-                      ))
-                      : suppliers?.map((supplier) => (
-                        <Option
-                          key={supplier.supplierId}
-                          value={supplier.supplierId}
-                        >
-                          {supplier.supplierName}
-                        </Option>
-                      ))}
+                {radioValue === 'unit' && Array.isArray(units)
+  ? units
+      .filter((i) => i.id !== authdata?.user?.unitId)
+      .map((unit) => (
+        <Option key={unit.id} value={unit.id}>
+          {unit.unitName}
+        </Option>
+      ))
+  : radioValue === 'buyer' && Array.isArray(buyers)
+  ? buyers.map((buyer) => (
+      <Option key={buyer.supplierId} value={buyer.supplierId}>
+        {buyer.supplierName}
+      </Option>
+    ))
+  : Array.isArray(suppliers)
+  ? suppliers.map((supplier) => (
+      <Option key={supplier.supplierId} value={supplier.supplierId}>
+        {supplier.supplierName}
+      </Option>
+    ))
+  : null}
+
                 </Select>
               </Form.Item>
             </Col>

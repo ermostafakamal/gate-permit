@@ -45,14 +45,14 @@ export const DcMail = (props: DcMailProps) => {
         console.log(data, '---accept dc')
         let dto = new AcceptReq();
         if (data.status === "HR APPROVAL PENDING") {
-            dto = {
-                isAssignable: AcceptableEnum.NO,
-                acceptedUser: data.assign_by,
-                dcId: Number(id),
-                status: StatusEnum.HR_APPROVAL
-            } as AcceptReq;
-        }
-        else if (data.status === "HR APPROVAL") {
+        //     dto = {
+        //         isAssignable: AcceptableEnum.NO,
+        //         acceptedUser: data.assign_by,
+        //         dcId: Number(id),
+        //         status: StatusEnum.HR_APPROVAL
+        //     } as AcceptReq;
+        // }
+        // else if (data.status === "HR APPROVAL") {
             dto = {
                 isAssignable: AcceptableEnum.YES,
                 acceptedUser: data.assign_by,
@@ -73,7 +73,14 @@ export const DcMail = (props: DcMailProps) => {
         service.acceptDc(dto).then(res => {
             if (res.status) {
                 message.success('User Accept Successfully');
-                sendDcMailForGatePass(data.createdUserMail, data.dcNumber, approvedDate, data.assignBy, data.fromUnit, data.toAddresserName, data.dcId)
+                let email 
+                if(data.status = 'HR APPROVAL PENDING'){
+                    console.log(data.status,'DDDDDDDDDDD')
+                    email = `mehedi.masud@bgc-bd.com`
+                } else {
+                    email = data.createdUserMail
+                }
+                sendDcMailForGatePass(email, data.dcNumber, approvedDate, data.assignBy, data.fromUnit, data.toAddresserName, data.dcId)
             } else {
                 // message.error(res.internalMessage);
             }
@@ -81,6 +88,7 @@ export const DcMail = (props: DcMailProps) => {
             message.error(err.message);
         });
     };
+
 
     async function sendDcMailForGatePass(email, dcNumber, approvedDate, approvedBy, fromUnit, toUnit, dcId) {
         const dcDetails = new DcEmailModel();
@@ -139,6 +147,30 @@ export const DcMail = (props: DcMailProps) => {
             "
             >View Details of GatePass</a
           >
+             <a
+          href="https://gatepermit.bgc-bd.com/#/dc-email/${dcId}"
+          style="
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #108f1a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+          "
+          >Accept Gate Pass</a
+        >
+        <a
+          href="https://gatepermit.bgc-bd.com/#/dc-reject-mail/${dcId}"
+          style="
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #ff001e;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+          "
+          >Reject Gate Pass</a
+        >
         </body>
       </html>
       `
