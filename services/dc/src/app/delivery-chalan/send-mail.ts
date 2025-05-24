@@ -11,14 +11,17 @@ export class MailerService {
 
   constructor() {
     this.transporter = nodemailer.createTransport({
-      service: 'gmail',
-      host: 'smtp.gmail.com',
-      port: 587,
-      secure: false,
-      auth: {
-        user: 'ajaykumarbali96@gmail.com',
-        pass: 'ajbx aadw hcoa vibf',
+      host: 'smtp.bgc-bd.com',
+      port: 25,
+      secure:false,
+      auth:{
+          user:'gatepermit@bgc-bd.com',
+          pass:'G@t3#p3rm1t'
       },
+      tls: {
+          rejectUnauthorized: false // Ignore self-signed cert errors (scoped)
+        }
+  
     });
   }
 
