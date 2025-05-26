@@ -137,10 +137,10 @@ console.log(fileList,"fileList")
     getAllAddressByUnit();
     getAllItems();
     getAllEmployees();
-    form.setFieldsValue({ fromUnitId: authdata?.user?.unitId });
+    form.setFieldsValue({ fromUnitId: authdata?.user?.unit });
     form.setFieldsValue({ createdUser: authdata?.user?.userName });
     form.setFieldsValue({ requestedBy: authdata?.user?.employeeId });
-    // form.setFieldsValue({ departmentId: Number(authdata?.user?.department) });
+    form.setFieldsValue({ departmentId: authdata?.user?.department });
   }, []);
   useEffect(() => {
     getGatePassData();
@@ -189,14 +189,14 @@ console.log(fileList,"fileList")
 
   useEffect(() => {
     const addresserNameId = form.getFieldValue('addresserNameId');
-    // const toDepartmentId = form.getFieldValue('toDepartmentId');
+    const toDepartmentId = form.getFieldValue('toDepartmentId');
 
     if (addresserNameId) {
       // getAllToEmployees();
     }
   }, [
     form.getFieldValue('addresserNameId'),
-    // form.getFieldValue('toDepartmentId'),
+    form.getFieldValue('toDepartmentId'),
   ]);
 
   const getUnits = () => {
@@ -876,9 +876,7 @@ console.log(fileList,"fileList")
                   }
                 >
                 {radioValue === 'unit' && Array.isArray(units)
-  ? units
-      .filter((i) => i.id !== authdata?.user?.unitId)
-      .map((unit) => (
+  ? units.map((unit) => (
         <Option key={unit.id} value={unit.id}>
           {unit.unitName}
         </Option>
