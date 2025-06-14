@@ -47,7 +47,7 @@ export const DcRejectMail = (props: DcRejectMailProps) => {
         service.rejectDc(dto).then(res => {
             if (res.status) {
                 message.success('DC Rejected Successfully');
-                sendDcMailForGatePass(data.createdUserMail, data.dcNumber, approvedDate, data.assignBy, data.fromUnit, data.toAddresserName, data.dcId)
+                sendDcMailForGatePass(data.createdUserMail, data.dcNumber, approvedDate, data.assignBy, data.fromUnit, data.toAddresserName, data.dcId,data.itemCode,data.itemName,data.description,data.uom,data.qty,data.itemType,data.poNumber)
             } else {
                 // message.error(res.internalMessage);
             }
@@ -56,7 +56,7 @@ export const DcRejectMail = (props: DcRejectMailProps) => {
         });
     };
 
-    async function sendDcMailForGatePass(email, dcNumber, approvedDate, approvedBy, fromUnit, toUnit, dcId) {
+    async function sendDcMailForGatePass(email, dcNumber, approvedDate, approvedBy, fromUnit, toUnit, dcId,itemCode,itemName,description,uom,qty,itemType,poNumber) {
         const dcDetails = new DcEmailModel();
         // dcDetails.to = form.getFieldValue('emailId');
         dcDetails.to = email;
@@ -99,6 +99,34 @@ export const DcRejectMail = (props: DcRejectMailProps) => {
           </p>
             <p>Rejected By: ${approvedBy}</p>
             <p>Rejected Date: ${approvedDate}</p>
+             <h3>Item Details:</h3>
+     <table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse; width: 100%; max-width: 800px; font-family: Arial, sans-serif;">
+  <thead style="background-color: #f2f2f2;">
+    <tr>
+    
+      <th>Item Code</th>
+      <th>Item Name</th>
+      <th>Item Type</th>
+      <th>Description</th>
+      <th>UOM</th>
+      <th>Qty</th>
+      <th>Reference Number (PO / SO)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+     
+      <td>${itemCode}</td>
+      <td>${itemName}</td>
+      <td>${itemType}</td>
+      <td>${description}</td>
+      <td>${uom}</td>
+      <td>${qty}</td>
+      <td>${poNumber || 'N/A'}</td>
+    </tr>
+  </tbody>
+</table>
+
           <p>Please click the link below for details:</p>
       
           <a

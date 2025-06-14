@@ -62,6 +62,13 @@ export class DepartmentService {
     }
   }
 
+ async getAllDepartmentDropDownByunit() : Promise<any>{
+    const query = ` SELECT d.id AS id,d.department_name AS departmentName,d.unit_id As unitId,u.unit_name AS unitName FROM shahi_department d
+            LEFT JOIN shahi_units u ON u.id = d.unit_id
+           `;
+        const usersData = await this.repository.query(query);
+        return usersData;
+  }
 
 
 }

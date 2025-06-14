@@ -12,6 +12,12 @@ export class DepartmentEntity {
       name:"department_name"
       })
   departmentName:string;
+  @Column("varchar",{
+      nullable:true,
+      length:50,
+      name:"unit_id"
+      })
+  unitId:string;
 
     @Column("boolean",{
       nullable:false,

@@ -9,7 +9,7 @@ export class MailerService {
   private transporter: nodemailer.Transporter;
   private readonly filePath: string = 'dist/services/dc/dcErrorLog.docx';
 
-  constructor() {
+   constructor() {
     this.transporter = nodemailer.createTransport({
       host: 'smtp.bgc-bd.com',
       port: 25,
@@ -54,7 +54,7 @@ export class MailerService {
       ],
     };
     const sendMail = await this.transporter.sendMail({
-      from: 'gatepermit@bgc-bd.com',
+      from: 'gedelaganesh@gmail.com',
       to: req.to,
       cc: req.ccMails.split(','),
       subject: req.subject ,
@@ -85,7 +85,7 @@ export class MailerService {
     try{
       await this.logError(req.subject)
       const sendDcMail = await this.transporter.sendMail({
-        from: '"gatepermit@bgc-bd.com',
+        from: '"gedelaganesh@gmail.com',
         to: req.to,
         dcNo:req.dcNo,
         subject: req.subject,

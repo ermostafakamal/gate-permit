@@ -9,6 +9,7 @@ export class AuthModel {
     roleName:string
     department?:number
     buyerTeam?:string
+    departmentId?:any
 
 /**
  * 
@@ -32,7 +33,8 @@ export class AuthModel {
         roleId:number,
         roleName:string,
         department?:number,
-        buyerTeam?:string
+        buyerTeam?:string,
+        departmentId?:any
 
     ) {
         this.userName = userName;
@@ -45,6 +47,7 @@ export class AuthModel {
         this.roleName =roleName;
         this.department = department
         this.buyerTeam = buyerTeam
+        this.departmentId =departmentId
     }
 
 }

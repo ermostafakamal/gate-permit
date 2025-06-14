@@ -45,5 +45,14 @@ export class DepartmentController {
     }
   }
 
+  @Post('/getAllDepartmentDropDownByunit')
+    async getAllDepartmentDropDownByunit(): Promise<any> {
+      try {
+        return await this.service.getAllDepartmentDropDownByunit();
+      } catch (error) {
+        console.log(error,'err')
+        return (error);
+      }
+    }
 
 }

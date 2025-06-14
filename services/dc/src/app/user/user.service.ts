@@ -54,7 +54,7 @@ export class UserMangementService {
 
   async getAllUsers() : Promise<any>{
     const query = ` SELECT uss.id AS userId,uss.user_name AS userName,uss.password AS PASSWORD,uss.employee_id AS employeeId,uss.unit_id AS unitId,uss.role_id AS roleId,
-            uss.buyer_team AS buyerTeam,unn.unit_name AS unit,dep.department_name AS department FROM shahi_user uss
+            uss.buyer_team AS buyerTeam,unn.unit_name AS unit,dep.department_name AS department,emp.department AS departmentId FROM shahi_user uss
             LEFT JOIN shahi_units unn ON unn.id = uss.unit_id
             LEFT JOIN shahi_employees emp ON emp.employee_id = uss.employee_id
             LEFT JOIN shahi_department dep ON dep.id = emp.department`;

@@ -27,6 +27,9 @@ import Table, { ColumnProps } from 'antd/es/table';
 import dayjs from 'dayjs';
 import {
   AcceptableEnum,
+  ApprovalIdReq,
+  AssignReq,
+  DcEmailModel,
   DcReq,
   StatusEnum,
   ToAddressReq,
@@ -37,6 +40,7 @@ import {
   ApprovalUserService,
   DcService,
   DepartmentService,
+  EmailService,
   EmployeeService,
   ItemService,
   SupplierService,
@@ -103,6 +107,36 @@ const DCForm = (props: DCFormProps) => {
   const [uomData, setUomData] = useState<any>([])
   const uomService = new UomService()
   const [fileList, setFileList] = useState<any[]>([]);
+  const mailService = new EmailService();
+  
+
+  const approvalService = new ApprovalUserService();
+ const [user, setUser] = useState<any>([]);
+ useEffect(() => {
+   
+    getAllApprovalUser();
+    
+  }, []);
+
+ const getAllApprovalUser = () => {
+    approvalService.getAllApprovalUser().then((res: any) => {
+      if (res.status) {
+        setUser(res.data);
+      }
+    });
+  };
+  const getAllApprovalIdUser = () => {
+    const req = new ApprovalIdReq();
+    req.approvedUserId = form.getFieldValue('assignBy');
+    console.log(req);
+    approvalService.getAllApprovalIdUser(req).then((res: any) => {
+      if (res.status) {
+        form.setFieldValue('emailId', res.data[0]?.emailId);
+      }
+    });
+  };
+
+
   
   const handleRemove = (file) => {
     setFileList((prevList) => prevList.filter((item) => item.uid !== file.uid));
@@ -225,7 +259,7 @@ console.log(fileList,"fileList")
         message.error('Something went wrong');
       });
   };
-
+  
   const getAllItems = () => {
     itemService.getAllItems().then((res) => {
       if (res) {
@@ -568,9 +602,9 @@ console.log(fileList,"fileList")
         const value = form.getFieldValue('value');
         if (parseFloat(value) <= 50000) {
           const req = new DcReq(
-            form.getFieldValue('fromUnitId'),
+           authdata?.user?.unitId,
             form.getFieldValue('warehouseId'),
-            form.getFieldValue('departmentId'),
+            authdata?.user?.departmentId,
             form.getFieldValue('poNo'),
             form.getFieldValue('modeOfTransport'),
             form.getFieldValue('toAddresser'),
@@ -580,14 +614,14 @@ console.log(fileList,"fileList")
             form.getFieldValue('returnable'),
             form.getFieldValue('purpose'),
             form.getFieldValue('value'),
-            StatusEnum.ASSIGN_TO_APPROVAL,
+            StatusEnum.HR_APPROVAL_PENDING,
             form.getFieldValue('requestedBy'),
             form.getFieldValue('remarks'),
             form.getFieldValue('createdUser'),
             itemTableData,
             '',
-            AcceptableEnum.NO,
-            null,
+            AcceptableEnum.YES,
+            form.getFieldValue('assignBy'),
             form.getFieldValue('attentionPerson'),
             form.getFieldValue('toDepartmentId'),
             form.getFieldValue('buyerTeam'),
@@ -596,6 +630,10 @@ console.log(fileList,"fileList")
             form.getFieldValue('challanaNo'),
             form.getFieldValue('expectedArrivalDate'),
             form.getFieldValue('receiversCellNo'),
+           '',
+           '',
+           '',
+           form.getFieldValue('emailId')
             
           );
           dcService.createDc(req).then((res) => {
@@ -613,6 +651,7 @@ console.log(fileList,"fileList")
                     }
                 })
             }
+            sendDcMailForGatePass(res.data)
               navigate('/dc-view');
               message.success(res.internalMessage);
               getGatePassData();
@@ -632,6 +671,155 @@ console.log(fileList,"fileList")
       });
   };
 
+
+ let mailerSent = false;
+  async function sendDcMailForGatePass(value:any) {
+    
+    const dcDetails = new DcEmailModel();
+    dcDetails.dcNo =value.dcNumber;
+    const dcNo =value.dcNumber;
+    const dcId = value.dcId;
+    const createdUser =value.createdUser
+    const unit = units.find(u=> u.id = value.fromUnitId)
+    const formUnit = unit ? unit.unitName : value.fromUnitId;
+    
+  const toAddress =value.toAddresser
+    dcDetails.to = form.getFieldValue('emailId');
+    // dcDetails.to = 'kushal.siddegowda@shahi.co.in'
+   const tableRows = value.dcItemDetails
+  .map((item, index) => {
+    return `
+      <tr>
+        <td style="border: 1px solid black; padding: 8px; text-align: center;">${index + 1}</td>
+        <td style="border: 1px solid black; padding: 8px;">${item.itemCode || 'N/A'}</td>
+        <td style="border: 1px solid black; padding: 8px;">${item.itemName || 'N/A'}</td>
+        <td style="border: 1px solid black; padding: 8px;">${item.itemType || 'N/A'}</td>
+        <td style="border: 1px solid black; padding: 8px;">${item.description || 'N/A'}</td>
+        <td style="border: 1px solid black; padding: 8px;">${item.uom || 'N/A'}</td>
+        <td style="border: 1px solid black; padding: 8px; text-align: right;">${item.qty || 0}</td>
+        <td style="border: 1px solid black; padding: 8px;">${item.poNumber || 'N/A'}</td>
+      </tr>
+    `;
+  })
+  .join('');
+
+    dcDetails.html = `
+        <html>
+        <head>
+          <meta charset="UTF-8" />
+          <style>
+            #acceptDcLink {
+                  display: inline-block;
+                  padding: 10px 20px;
+                  background-color: #28a745;
+                  color: #fff;
+                  text-decoration: none;
+                  border-radius: 5px;
+                  margin-top: 10px;
+                  transition: background-color 0.3s ease, color 0.3s ease;
+                  cursor: pointer;
+              }
+      
+              #acceptDcLink.accepted {
+                  background-color: #6c757d;
+                  cursor: not-allowed;
+              }
+      
+              #acceptDcLink:hover {
+                  background-color: #218838;
+                  color: #fff;
+              }
+          </style>
+        </head>
+        <body>
+          <p>Dear team,</p>
+          <p>Please find the Gate Pass details below:</p>
+          <p>DC NO: ${dcNo}</p>
+          <p>
+            Some items moved from Address: ${formUnit} to
+            Address: ${formUnit}
+          </p>
+          <p>DC created user name : ${createdUser}</p>
+          <p>Purpose of this DC : ${form.getFieldValue('purpose')|| 'Null'}</p>
+          <p>Items List:</p>
+     <table style="border-collapse: collapse; width: 100%; margin: 20px 0; border: 1px solid black;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">S No</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">Item Code</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">Item Name</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">Item Type</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">Description</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">UOM</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">Qty</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">Reference Number (PO / SO)</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${tableRows}
+  </tbody>
+</table>
+
+          <p>Please click the link below for details:</p>
+          <input type="hidden" id="assignBy" value=${form.getFieldValue(
+      'assignBy'
+    )} /> 
+          <input type="hidden" id="dcId" value=${dcId} />
+      
+          <a
+            href="http://localhost:4200/#/dc-email-detail-view/${dcId}"
+            style="
+              display: inline-block;
+              padding: 10px 20px;
+              background-color: #007bff;
+              color: #fff;
+              text-decoration: none;
+              border-radius: 5px;
+            "
+            >View Details of GatePass</a
+          >
+          <a
+          href="http://localhost:4200/#/dc-email/${dcId}"
+          style="
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #108f1a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+          "
+          >Accept Gate Pass</a
+        >
+        <a
+          href="http://localhost:4200/#/dc-reject-mail/${dcId}"
+          style="
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #ff001e;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+          "
+          >Reject Gate Pass</a
+        >
+        </body>
+      </html>
+      `;
+    dcDetails.subject = 'Gate Pass : ' + dcNo;
+    const res = await mailService.sendDcMail(dcDetails);
+    console.log(res);
+    if (res.status == 201) {
+      if (res.data.status) {
+        message.success('Mail sent successfully');
+        mailerSent = true;
+      } else {
+        message.success('Mail sent successfully');
+      }
+    } else {
+      message.success('Mail  sent successfully');
+    }
+  }
+  
   const onReset = () => {
     setItemTableVisible(false);
     itemForm.resetFields();
@@ -1074,6 +1262,66 @@ console.log(fileList,"fileList")
               </Form.Item> */}
             </Col>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}></Col>
+          </Row>
+          <Row gutter={24}>
+             <Col
+                xs={{ span: 24 }}
+                sm={{ span: 24 }}
+                md={{ span: 5, offset: 1 }}
+                lg={{ span: 5, offset: 1 }}
+                xl={{ span: 5, offset: 1 }}
+              >
+                <Form.Item
+                  name="assignBy"
+                  label="Approval User"
+                  rules={[{ required: true }]}
+                >
+                  <Select
+                    showSearch
+                    placeholder="Select User "
+                    optionFilterProp="children"
+                    allowClear
+                    onChange={getAllApprovalIdUser}
+                  >
+                    {user.map((u) => {
+                      return (
+                        <Option key={u.approvalUserId} value={u.approvalUserId}>
+                          {u.approvalUser}
+                        </Option>
+                      );
+                    })}
+                  </Select>
+                </Form.Item>
+              </Col>
+              <Col
+                xs={{ span: 24 }}
+                sm={{ span: 24 }}
+                md={{ span: 5, offset: 1 }}
+                lg={{ span: 5, offset: 1 }}
+                xl={{ span: 5, offset: 1 }}
+              >
+                <Form.Item
+                  name="emailId"
+                  label="Email Id"
+                  rules={[{ required: true }]}
+                >
+                  <Input disabled />
+                </Form.Item>
+              </Col>
+              <Form.Item
+                name="creatd_user"
+                label="Created User"
+                style={{ display: 'none' }}
+              >
+                <Input disabled />
+              </Form.Item>
+              <Form.Item
+                name="purpose"
+                label="Purpose"
+                style={{ display: 'none' }}
+              >
+                <Input disabled />
+              </Form.Item>
           </Row>
           <Row gutter={24}>
             <Col className="cardComp" xs={24} sm={24} md={12} xl={12}>

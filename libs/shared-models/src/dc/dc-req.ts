@@ -33,12 +33,13 @@ export class DcReq{
     receiversCellNo?: string
     filePath?: string;
     fileName?: string;
-    originalName?: string
+    originalName?: string;
+    emailId?:any
 
     constructor(fromUnitId :number, warehouseId:number, departmentId:number, poNo:string ,modeOfTransport:string, toAddresser:string, addresserNameId:number, weight:string, vehicleNo:string, returnable:string, purpose:string, value:string, status:StatusEnum ,requestedBy:number ,remarks:string,createdUser:string, dcItemDetails:ItemsReq[],updatedUser?:string,isAssignable?:AcceptableEnum,assignBy?:number,attentionPerson?:string,toDepartmentId?:number,buyerTeam?:string , dcType?:string,expectedReturnDate?:string ,challanaNo?: string,
         expectedArrivalDate?: any,receiversCellNo?: string,filePath?: string,
         fileName?: string,
-        originalName?: string
+        originalName?: string,emailId?:any
 
     ){
         this.fromUnitId = fromUnitId;
@@ -73,5 +74,6 @@ export class DcReq{
         this.filePath =filePath
         this.fileName =fileName
         this.originalName =originalName
+        this.emailId =emailId
     }
 }

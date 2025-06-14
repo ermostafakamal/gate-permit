@@ -39,20 +39,38 @@ export const DcMail = (props: DcMailProps) => {
 
 
     const authdata = JSON.parse(localStorage.getItem('authUser'))
+const unitEmailMap = {
+    "BPML1 Plant": ["sorowar.sm@bgc-bd.com", "dipok.datta@bgc-bd.com"],
+    "BMPIL": ["abm.easin@bgc-bd.com", "aftab.uddin@bgc-bd.com"],
+    "BPML3 Plant": ["abul.hasan@bgc-bd.com", "khaled-hossain@bgc-bd.com"],
+    "BRMCIL-P-Block Plant": ["golam.rabbani92@bgc-bd.com", "shariful.islam84@bgc-bd.com"],
+    "BRMCIL-Hasnabad Plant": ["golam.rabbani92@bgc-bd.com", "ashraful.islam04@bgc-bd.com"],
+    "BRMCIL-Kanchan Plant": ["golam.rabbani92@bgc-bd.com", "harun.rashid60@bgc-bd.com"],
+    "BRMCIL-Vulta Plant": ["golam.rabbani92@bgc-bd.com", "sajib.ghosh@bgc-bd.com"],
+    "BPML2 Plant": ["s.malik@bgc-bd.com", "monjur.hossan@bgc-bd.com"],
+    "BMTL": ["khayrul.islam@bgc-bd.com", "admin.rezaul@bgc-bd.com"],
+    "BG AIRWAYS": ["mustafiz@bgc-bd.com", "moynul.islam@bgc-bd.com"],
+    "TSLL": ["mahbubul.alam@bgc-bd.com", "md.nazmul@bgc-bd.com"],
+    "TSL-Head office": ["uzzal.mollah@toggi.services", "neshar@toggi.services"],
+    "BICL Madanganj": ["mdlutfor.rahman@bgc-bd.com", "arif.islam@bgc-bd.com"],
+    "MCMPCL & BICL Mongla": ["jyoti69@bgc-bd.com", "ahammad.ullah@bgc-bd.com"],
+    "BIHQ": ["imran.ferdous@bgc-bd.com", "arif.ullah@bgc-bd.com"],
+    "SBGIT":["imran.ferdous@bgc-bd.com", "arif.ullah@bgc-bd.com"]
+};
 
 
     const acceptDc = (data) => {
         console.log(data, '---accept dc')
         let dto = new AcceptReq();
         if (data.status === "HR APPROVAL PENDING") {
-        //     dto = {
-        //         isAssignable: AcceptableEnum.NO,
-        //         acceptedUser: data.assign_by,
-        //         dcId: Number(id),
-        //         status: StatusEnum.HR_APPROVAL
-        //     } as AcceptReq;
-        // }
-        // else if (data.status === "HR APPROVAL") {
+            //     dto = {
+            //         isAssignable: AcceptableEnum.NO,
+            //         acceptedUser: data.assign_by,
+            //         dcId: Number(id),
+            //         status: StatusEnum.HR_APPROVAL
+            //     } as AcceptReq;
+            // }
+            // else if (data.status === "HR APPROVAL") {
             dto = {
                 isAssignable: AcceptableEnum.YES,
                 acceptedUser: data.assign_by,
@@ -73,14 +91,18 @@ export const DcMail = (props: DcMailProps) => {
         service.acceptDc(dto).then(res => {
             if (res.status) {
                 message.success('User Accept Successfully');
-                let email 
-                if(data.status = 'HR APPROVAL PENDING'){
-                    console.log(data.status,'DDDDDDDDDDD')
-                    email = `mehedi.masud@bgc-bd.com`
-                } else {
-                    email = data.createdUserMail
-                }
-                sendDcMailForGatePass(email, data.dcNumber, approvedDate, data.assignBy, data.fromUnit, data.toAddresserName, data.dcId)
+               let emailRecipients;
+            if (data.status === 'HR APPROVAL PENDING') {
+                const unit = authdata?.user?.unit; // Extracting the unit from authdata
+                emailRecipients = unitEmailMap[unit] || [];
+                console.log(`Sending emails to: ${emailRecipients.join(", ")}`);
+            } else {
+                emailRecipients = [data.createdUserMail];
+            }
+
+            emailRecipients.forEach(email => {
+                sendDcMailForGatePass(email, data.dcNumber, approvedDate, data.assignBy, data.fromUnit, data.toAddresserName, data.dcId, data.itemCode, data.itemName, data.description, data.uom, data.qty, data.itemType, data.poNumber);
+            });
             } else {
                 // message.error(res.internalMessage);
             }
@@ -90,10 +112,11 @@ export const DcMail = (props: DcMailProps) => {
     };
 
 
-    async function sendDcMailForGatePass(email, dcNumber, approvedDate, approvedBy, fromUnit, toUnit, dcId) {
+    async function sendDcMailForGatePass(email, dcNumber, approvedDate, approvedBy, fromUnit, toUnit, dcId, itemCode, itemName, description, uom, qty, itemType, poNumber) {
         const dcDetails = new DcEmailModel();
         // dcDetails.to = form.getFieldValue('emailId');
         dcDetails.to = email;
+
         // dcDetails.to = 'kushal.siddegowda@shahi.co.in';
         dcDetails.html = `
         <html>
@@ -133,10 +156,38 @@ export const DcMail = (props: DcMailProps) => {
           </p>
             <p>Approved By: ${approvedBy}</p>
             <p>Approved Date: ${approvedDate}</p>
+             <h3>Item Details:</h3>
+     <table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse; width: 100%; max-width: 800px; font-family: Arial, sans-serif;">
+  <thead style="background-color: #f2f2f2;">
+    <tr>
+      
+      <th>Item Code</th>
+      <th>Item Name</th>
+      <th>Item Type</th>
+      <th>Description</th>
+      <th>UOM</th>
+      <th>Qty</th>
+      <th>Reference Number (PO / SO)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      
+      <td>${itemCode}</td>
+      <td>${itemName}</td>
+      <td>${itemType}</td>
+      <td>${description}</td>
+      <td>${uom}</td>
+      <td>${qty}</td>
+      <td>${poNumber || 'N/A'}</td>
+    </tr>
+  </tbody>
+</table>
+
           <p>Please click the link below for details:</p>
       
           <a
-            href="https://gatepermit.bgc-bd.com/#/dc-email-detail-view/${dcId}"
+            href="http://localhost:4200/#/dc-email-detail-view/${dcId}"
             style="
               display: inline-block;
               padding: 10px 20px;
@@ -148,7 +199,7 @@ export const DcMail = (props: DcMailProps) => {
             >View Details of GatePass</a
           >
              <a
-          href="https://gatepermit.bgc-bd.com/#/dc-email/${dcId}"
+          href="http://localhost:4200/#/dc-email/${dcId}"
           style="
             display: inline-block;
             padding: 10px 20px;
@@ -160,7 +211,7 @@ export const DcMail = (props: DcMailProps) => {
           >Accept Gate Pass</a
         >
         <a
-          href="https://gatepermit.bgc-bd.com/#/dc-reject-mail/${dcId}"
+          href="http://localhost:4200/#/dc-reject-mail/${dcId}"
           style="
             display: inline-block;
             padding: 10px 20px;

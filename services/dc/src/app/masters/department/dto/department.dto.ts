@@ -15,7 +15,8 @@ export class DepartmentDto {
 
   @ApiProperty()
   updatedUser: string | null;
-
+@ApiProperty()
+  unitId: string;
 
 
   @ApiProperty()

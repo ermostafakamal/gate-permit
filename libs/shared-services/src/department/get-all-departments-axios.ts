@@ -18,6 +18,10 @@ export class DepartmentService extends CommonAxiosServicePms {
         return await this.axiosPostCall(this.DepartmentController + '/getAllSectionsForDrop',Req)
     }
 
+     async getAllDepartmentDropDownByunit(): Promise<any> {
+        return await this.axiosPostCall(this.DepartmentController + '/getAllDepartmentDropDownByunit')
+    }
+
 }
 
 
