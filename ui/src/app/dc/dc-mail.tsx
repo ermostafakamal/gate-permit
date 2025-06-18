@@ -55,7 +55,7 @@ const unitEmailMap = {
     "BICL Madanganj": ["mdlutfor.rahman@bgc-bd.com", "arif.islam@bgc-bd.com"],
     "MCMPCL & BICL Mongla": ["jyoti69@bgc-bd.com", "ahammad.ullah@bgc-bd.com"],
     "BIHQ": ["imran.ferdous@bgc-bd.com", "arif.ullah@bgc-bd.com"],
-    "SBGIT":["imran.ferdous@bgc-bd.com", "arif.ullah@bgc-bd.com"]
+    "SBGIT":["mehedi.masud@bgc-bd.com", "arif.ullah@bgc-bd.com"]
 };
 
 
