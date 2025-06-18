@@ -767,7 +767,7 @@ console.log(fileList,"fileList")
           <input type="hidden" id="dcId" value=${dcId} />
       
           <a
-            href="http://localhost:4200/#/dc-email-detail-view/${dcId}"
+            href="https://gatepermit.bgc-bd.com/#/dc-email-detail-view/${dcId}"
             style="
               display: inline-block;
               padding: 10px 20px;
@@ -779,7 +779,7 @@ console.log(fileList,"fileList")
             >View Details of GatePass</a
           >
           <a
-          href="http://localhost:4200/#/dc-email/${dcId}"
+          href="https://gatepermit.bgc-bd.com/#/dc-email/${dcId}"
           style="
             display: inline-block;
             padding: 10px 20px;
@@ -791,7 +791,7 @@ console.log(fileList,"fileList")
           >Accept Gate Pass</a
         >
         <a
-          href="http://localhost:4200/#/dc-reject-mail/${dcId}"
+          href="https://gatepermit.bgc-bd.com/#/dc-reject-mail/${dcId}"
           style="
             display: inline-block;
             padding: 10px 20px;

@@ -187,7 +187,7 @@ const unitEmailMap = {
           <p>Please click the link below for details:</p>
       
           <a
-            href="http://localhost:4200/#/dc-email-detail-view/${dcId}"
+            href="https://gatepermit.bgc-bd.com/#/dc-email-detail-view/${dcId}"
             style="
               display: inline-block;
               padding: 10px 20px;
@@ -199,7 +199,7 @@ const unitEmailMap = {
             >View Details of GatePass</a
           >
              <a
-          href="http://localhost:4200/#/dc-email/${dcId}"
+          href="https://gatepermit.bgc-bd.com/#/dc-email/${dcId}"
           style="
             display: inline-block;
             padding: 10px 20px;
@@ -211,7 +211,7 @@ const unitEmailMap = {
           >Accept Gate Pass</a
         >
         <a
-          href="http://localhost:4200/#/dc-reject-mail/${dcId}"
+          href="https://gatepermit.bgc-bd.com/#/dc-reject-mail/${dcId}"
           style="
             display: inline-block;
             padding: 10px 20px;
