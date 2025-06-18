@@ -173,7 +173,7 @@ export function DcPrint(props: DcPrintProps) {
                                     {toAddressData[0]?.lineTwo},<br />
                                     {toAddressData[0]?.city}, {toAddressData[0]?.dist},{toAddressData[0]?.state}, <br />
                                     {toAddressData[0]?.country},{toAddressData[0]?.pinCode},<br />
-                                    GST IN: {toAddressData[0]?.gstNo}, CST: {toAddressData[0]?.cstNo}
+                                    {/* GST IN: {toAddressData[0]?.gstNo}, CST: {toAddressData[0]?.cstNo} */}
                                 </h4>
                             </div>
                         </Col>
@@ -304,7 +304,7 @@ export function DcPrint(props: DcPrintProps) {
                         ))}
                         <tr>
                             <td style={{ textAlign: 'left', fontSize: '11.5px' }} colSpan={4} className={'ta-b'}  >
-                                <h4 style={{ margin: '0px' }}> Total: {titleCase(numberToWords(Number(Math.round(Number(Number(totalAmount))))))} Rupees Only</h4>
+                                <h4 style={{ margin: '0px' }}> Total:</h4>
                             </td>
                             <td style={{ textAlign: 'right', fontSize: '11.5px', paddingRight: '35px' }} colSpan={2} className={'ta-b'}>
                                 {totalQty}
@@ -313,9 +313,9 @@ export function DcPrint(props: DcPrintProps) {
                                 {piecesCount}
                             </td>
                             
-                            <td style={{ textAlign: 'right', fontSize: '11.5px', paddingRight: '35px' }} colSpan={6} className={'ta-b'}>
+                            {/* <td style={{ textAlign: 'right', fontSize: '11.5px', paddingRight: '35px' }} colSpan={6} className={'ta-b'}>
                                 {totalAmount}<span>&#8377;</span>
-                            </td>
+                            </td> */}
                         </tr>
                     </table>
 
@@ -328,10 +328,10 @@ export function DcPrint(props: DcPrintProps) {
                         <b style={{ fontSize: "15px", marginTop: '1px', width: '140px', textAlign: 'left' }}>Weight (Approx Kgs)</b>
                         <h5 style={{ textAlign: 'left', marginTop: '4px', marginBottom: '0px', fontFamily: 'serif' }}> : {data[0]?.weight}</h5>
                     </div>
-                    <div className="issued-to" style={{ marginLeft: '40px' }} >
+                    {/* <div className="issued-to" style={{ marginLeft: '40px' }} >
                         <b style={{ fontSize: "15px", marginTop: '1px', width: '140px', textAlign: 'left' }}>Value (ApproxRs)</b>
                         <h5 style={{ textAlign: 'left', marginTop: '4px', fontFamily: 'serif' }}> : {data[0]?.value}</h5>
-                    </div>
+                    </div> */}
 
                     <Row gutter={[16, 16]} style={{ marginLeft: '10px', paddingLeft: '30px' }}>
                         <Col span={8}>
@@ -351,11 +351,11 @@ export function DcPrint(props: DcPrintProps) {
                         </Col>
                     </Row>
 
-                    <Row>
+                    {/* <Row>
                         <p style={{ textAlign: 'left', fontSize: '11px', fontFamily: 'serif' }}>
                             The goods covered under open Policy NO. TATA-AIG/ MARINE/ DEUT0784BBY w.e.f 01.04.2023 to 31.03.2024
                         </p>
-                    </Row>
+                    </Row> */}
                 </body>
             </html>
         </Card >
