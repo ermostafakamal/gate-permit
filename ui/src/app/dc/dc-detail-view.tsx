@@ -49,7 +49,7 @@ export const DcDetailsView = (props: DcViewProps) => {
 
   const getFromAddress = (val) => {
     const req = new UnitReq()
-    req.unitId = 10
+    req.unitId = data[0]?.fromUnitId
     addressService.getAllAddressByUnit(req).then(res => {
       if (res) {
         setAddressData(res.data);
@@ -330,7 +330,7 @@ export const DcDetailsView = (props: DcViewProps) => {
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Requested By</span>}>{data[0]?.requestedBy}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Attention Person</span>}>{data[0]?.attentionPerson}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Gate Pass Assign</span>}>{data[0]?.isDcAssign}</DescriptionsItem>
-          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Assign By</span>}>{data[0]?.assignBy}</DescriptionsItem>
+          <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Assigned To</span>}>{data[0]?.assignBy}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Email</span>}>{data[0]?.emailId}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Remarks</span>}>{data[0]?.remarks}</DescriptionsItem>
           <DescriptionsItem label={<span style={{ fontWeight: 'bold', color: 'darkblack' }}>Is Accepted</span>}>{data[0]?.is_accepted}</DescriptionsItem>

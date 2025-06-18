@@ -139,7 +139,7 @@ export function DcPrint(props: DcPrintProps) {
                                      marginRight: '100%',  // Pushes the image to the far right
                                    }}
                                  />
-                                <h3 style={{ textAlign: 'center', fontFamily: 'serif' }}>{'SQ CELSIUS LIMITED'}</h3>
+                                <h3 style={{ textAlign: 'center', fontFamily: 'serif' }}>{'SAFWAN BASHUNDHARA GLOBAL'}</h3>
                                 <div style={{ textAlign: 'center', fontFamily: 'serif' }}>
                                     <h4>{data[0]?.fromUnit}<br />
                                         {addressData[0]?.lineOne}, {addressData[0]?.lineTwo}<br />
@@ -238,7 +238,7 @@ export function DcPrint(props: DcPrintProps) {
                                 className={'ta-b'}>
                                 Reference Number (PO /SO)
                             </th>
-                            <th
+                            {/* <th
                                 colSpan={1}
                                 className={'ta-b'}>
                                 Color
@@ -262,7 +262,7 @@ export function DcPrint(props: DcPrintProps) {
                                 colSpan={1}
                                 className={'ta-b'}>
                                 Amount
-                            </th>
+                            </th> */}
                         </tr>
                         {data?.map((item, index) => (
                             <tr className='css-serial' key={index}>
@@ -285,7 +285,7 @@ export function DcPrint(props: DcPrintProps) {
                                 <td style={{ textAlign: 'right', fontSize: '10.5px', paddingRight: '35px' }} colSpan={1} className={'ta-b'}>
                                     {item.poNumber}
                                 </td>
-                                <td style={{ textAlign: 'right', fontSize: '10.5px', paddingRight: '35px' }} colSpan={1} className={'ta-b'}>
+                                {/* <td style={{ textAlign: 'right', fontSize: '10.5px', paddingRight: '35px' }} colSpan={1} className={'ta-b'}>
                                     {item.color}
                                 </td>
                                 <td style={{ textAlign: 'right', fontSize: '10.5px', paddingRight: '35px' }} colSpan={1} className={'ta-b'}>
@@ -299,7 +299,7 @@ export function DcPrint(props: DcPrintProps) {
                                 </td>
                                 <td style={{ textAlign: 'right', paddingRight: '35px', fontSize: '10.5px' }} colSpan={1} className={'ta-b'}>
                                     {item.amount}<span>&#8377;</span>
-                                </td>
+                                </td> */}
                             </tr>
                         ))}
                         <tr>
@@ -346,7 +346,7 @@ export function DcPrint(props: DcPrintProps) {
                         </Col>
                         <Col span={8}>
                             <div style={{ fontFamily: 'serif' }}>
-                                <h4>Authorised Signatory : <br/>{data[0]?.acceptedUser}<br/>({data[0]?.department})<br/>SQ CELSIUS LIMITED</h4>
+                                <h4>Authorised Signatory : <br/>{data[0]?.acceptedUser}<br/>({data[0]?.department})<br/>SAFWAN BASHUNDHARA GLOBAL</h4>
                             </div>
                         </Col>
                     </Row>
