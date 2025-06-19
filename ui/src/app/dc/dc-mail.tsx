@@ -79,6 +79,7 @@ const unitEmailMap = {
             } as AcceptReq;
         } else {
             dto = {
+                isAccepted:AcceptableEnum.YES,
                 isAssignable: AcceptableEnum.YES,
                 acceptedUser: data.assign_by,
                 dcId: Number(id),
