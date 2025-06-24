@@ -46,9 +46,9 @@ export class DepartmentController {
   }
 
   @Post('/getAllDepartmentDropDownByunit')
-    async getAllDepartmentDropDownByunit(): Promise<any> {
+    async getAllDepartmentDropDownByunit(@Body() Req:any): Promise<any> {
       try {
-        return await this.service.getAllDepartmentDropDownByunit();
+        return await this.service.getAllDepartmentDropDownByunit(Req);
       } catch (error) {
         console.log(error,'err')
         return (error);
