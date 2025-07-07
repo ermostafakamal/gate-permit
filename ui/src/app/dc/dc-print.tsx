@@ -141,11 +141,7 @@ export function DcPrint(props: DcPrintProps) {
                                  />
                                 <h3 style={{ textAlign: 'center', fontFamily: 'serif' }}>{'SAFWAN BASHUNDHARA GLOBAL'}</h3>
                                 <div style={{ textAlign: 'center', fontFamily: 'serif' }}>
-                                    <h4>{data[0]?.fromUnit}<br />
-                                        {addressData[0]?.lineOne}, {addressData[0]?.lineTwo}<br />
-                                        {addressData[0]?.city},  {addressData[0]?.dist} <br />
-                                        {addressData[0]?.state}, {addressData[0]?.country}, {addressData[0]?.pinCode}<br />
-                                        GST IN : {addressData[0]?.gstNo} , CST : {addressData[0]?.cstNo}</h4>
+                                    <h4>{data[0]?.fromUnit}</h4>
                                 </div>
                             </Col>
                             <Col span={4} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', paddingLeft: '5px' }}>
