@@ -242,13 +242,13 @@ const DCGrid = () => {
     dto.updatedUser = authdata?.user?.userName;
     const status = data.data.status
     if (status == StatusEnum.ASSIGN_TO_APPROVAL) {
-      dto.status = StatusEnum.SECOND_LEVEL_APPROVAL_PENDING;
+      dto.status = StatusEnum.FIRST_LEVEL_APPROVAL_PENDING;
       dto.isAssignable = AcceptableEnum.YES;
-    } else if (status == StatusEnum.SECOND_LEVEL_APPROVAL_PENDING) {
-      dto.status = StatusEnum.SECOND_LEVEL_APPROVAL;
+    } else if (status == StatusEnum.FIRST_LEVEL_APPROVAL_PENDING) {
+      dto.status = StatusEnum.FIRST_LEVEL_APPROVAL;
       dto.isAssignable = AcceptableEnum.NO;
-    } else if (status == StatusEnum.SECOND_LEVEL_APPROVAL) {
-      dto.status = StatusEnum.FIRST_LEVEL_APPROVAL
+    } else if (status == StatusEnum.FIRST_LEVEL_APPROVAL) {
+      dto.status = StatusEnum.SECOND_LEVEL_APPROVAL
       dto.isAssignable = AcceptableEnum.YES;
     } else {
       dto.status = StatusEnum.SENT_FOR_APPROVAL
