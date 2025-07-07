@@ -1263,7 +1263,66 @@ console.log(fileList,"fileList")
             </Col>
             <Col xs={24} sm={12} md={8} lg={8} xl={8}></Col>
           </Row>
-        
+          <Row gutter={24}>
+             <Col
+                xs={{ span: 24 }}
+                sm={{ span: 24 }}
+                md={{ span: 5, offset: 1 }}
+                lg={{ span: 5, offset: 1 }}
+                xl={{ span: 5, offset: 1 }}
+              >
+                <Form.Item
+                  name="assignBy"
+                  label="Approval User"
+                  rules={[{ required: true }]}
+                >
+                  <Select
+                    showSearch
+                    placeholder="Select User "
+                    optionFilterProp="children"
+                    allowClear
+                    onChange={getAllApprovalIdUser}
+                  >
+                    {user.map((u) => {
+                      return (
+                        <Option key={u.approvalUserId} value={u.approvalUserId}>
+                          {u.approvalUser}
+                        </Option>
+                      );
+                    })}
+                  </Select>
+                </Form.Item>
+              </Col>
+              <Col
+                xs={{ span: 24 }}
+                sm={{ span: 24 }}
+                md={{ span: 5, offset: 1 }}
+                lg={{ span: 5, offset: 1 }}
+                xl={{ span: 5, offset: 1 }}
+              >
+                <Form.Item
+                  name="emailId"
+                  label="Email Id"
+                  rules={[{ required: true }]}
+                >
+                  <Input disabled />
+                </Form.Item>
+              </Col>
+              <Form.Item
+                name="creatd_user"
+                label="Created User"
+                style={{ display: 'none' }}
+              >
+                <Input disabled />
+              </Form.Item>
+              <Form.Item
+                name="purpose"
+                label="Purpose"
+                style={{ display: 'none' }}
+              >
+                <Input disabled />
+              </Form.Item>
+          </Row>
           <Row gutter={24}>
             <Col className="cardComp" xs={24} sm={24} md={12} xl={12}>
               <Card
@@ -1348,6 +1407,7 @@ console.log(fileList,"fileList")
               </Card>
             </Col>
           </Row>
+        </Form>
         <br />
         <Card>
           <Row>
@@ -1667,69 +1727,6 @@ console.log(fileList,"fileList")
         ) : (
           <></>
         )}
-        <Card>
-            <Row gutter={24}>
-             <Col
-                xs={{ span: 24 }}
-                sm={{ span: 24 }}
-                md={{ span: 5, offset: 1 }}
-                lg={{ span: 5, offset: 1 }}
-                xl={{ span: 5, offset: 1 }}
-              >
-                <Form.Item
-                  name="assignBy"
-                  label="Approval User"
-                  rules={[{ required: true }]}
-                >
-                  <Select
-                    showSearch
-                    placeholder="Select User "
-                    optionFilterProp="children"
-                    allowClear
-                    onChange={getAllApprovalIdUser}
-                  >
-                    {user.map((u) => {
-                      return (
-                        <Option key={u.approvalUserId} value={u.approvalUserId}>
-                          {u.approvalUser}
-                        </Option>
-                      );
-                    })}
-                  </Select>
-                </Form.Item>
-              </Col>
-              <Col
-                xs={{ span: 24 }}
-                sm={{ span: 24 }}
-                md={{ span: 5, offset: 1 }}
-                lg={{ span: 5, offset: 1 }}
-                xl={{ span: 5, offset: 1 }}
-              >
-                <Form.Item
-                  name="emailId"
-                  label="Email Id"
-                  rules={[{ required: true }]}
-                >
-                  <Input disabled />
-                </Form.Item>
-              </Col>
-              <Form.Item
-                name="creatd_user"
-                label="Created User"
-                style={{ display: 'none' }}
-              >
-                <Input disabled />
-              </Form.Item>
-              <Form.Item
-                name="purpose"
-                label="Purpose"
-                style={{ display: 'none' }}
-              >
-                <Input disabled />
-              </Form.Item>
-          </Row>
-        </Card>
-         </Form>
       </Card>
       <Row style={{ paddingTop: '30px' }} justify={'end'}>
         <Col
