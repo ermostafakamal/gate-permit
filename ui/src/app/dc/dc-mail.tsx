@@ -62,7 +62,7 @@ const unitEmailMap = {
     const acceptDc = (data) => {
         console.log(data, '---accept dc')
         let dto = new AcceptReq();
-        if (data.status === "HR APPROVAL PENDING") {
+        if (data.status === "2ND LEVEL APPROVAL PENDING") {
             //     dto = {
             //         isAssignable: AcceptableEnum.NO,
             //         acceptedUser: data.assign_by,
@@ -75,7 +75,7 @@ const unitEmailMap = {
                 isAssignable: AcceptableEnum.YES,
                 acceptedUser: data.assign_by,
                 dcId: Number(id),
-                status: StatusEnum.HOD_APPROVAL_PENDING
+                status: StatusEnum.FIRST_LEVEL_APPROVAL_PENDING
             } as AcceptReq;
         } else {
             dto = {
@@ -93,7 +93,7 @@ const unitEmailMap = {
             if (res.status) {
                 message.success('User Accept Successfully');
                let emailRecipients;
-            if (data.status === 'HR APPROVAL PENDING') {
+            if (data.status === '2ND LEVEL APPROVAL PENDING') {
                 const unit = authdata?.user?.unit; // Extracting the unit from authdata
                 emailRecipients = unitEmailMap[unit] || [];
                 console.log(`Sending emails to: ${emailRecipients.join(", ")}`);

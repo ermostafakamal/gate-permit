@@ -242,13 +242,13 @@ const DCGrid = () => {
     dto.updatedUser = authdata?.user?.userName;
     const status = data.data.status
     if (status == StatusEnum.ASSIGN_TO_APPROVAL) {
-      dto.status = StatusEnum.HR_APPROVAL_PENDING;
+      dto.status = StatusEnum.SECOND_LEVEL_APPROVAL_PENDING;
       dto.isAssignable = AcceptableEnum.YES;
-    } else if (status == StatusEnum.HR_APPROVAL_PENDING) {
-      dto.status = StatusEnum.HR_APPROVAL;
+    } else if (status == StatusEnum.SECOND_LEVEL_APPROVAL_PENDING) {
+      dto.status = StatusEnum.SECOND_LEVEL_APPROVAL;
       dto.isAssignable = AcceptableEnum.NO;
-    } else if (status == StatusEnum.HR_APPROVAL) {
-      dto.status = StatusEnum.HOD_APPROVAL
+    } else if (status == StatusEnum.SECOND_LEVEL_APPROVAL) {
+      dto.status = StatusEnum.FIRST_LEVEL_APPROVAL
       dto.isAssignable = AcceptableEnum.YES;
     } else {
       dto.status = StatusEnum.SENT_FOR_APPROVAL
@@ -639,10 +639,10 @@ const DCGrid = () => {
         if (status === 'CLOSED') color = 'gray';
         if (status === 'SENT FOR SECURITY CHECK IN') color = 'orange';
         if (status === 'SENT FOR SECURITY RE CHECK IN') color = 'orange';
-        if (status === 'HOD APPROVAL PENDING') color = 'red';
-        if (status === 'HR APPROVAL PENDING') color = 'red';
-        if (status === 'HOD APPROVAL') color = 'Yellow';
-        if (status === 'HR APPROVAL') color = 'Yellow';
+        if (status === '1ST LEVEL APPROVAL PENDING') color = 'red';
+        if (status === '2ND LEVEL APPROVAL PENDING') color = 'red';
+        if (status === '1ST LEVEL APPROVAL') color = 'Yellow';
+        if (status === '2ND LEVEL APPROVAL') color = 'Yellow';
 
 
         const tagStyle: React.CSSProperties = {

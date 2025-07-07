@@ -419,8 +419,9 @@ const DCApprovalGrid = () => {
                 if (status === 'CLOSED') color = 'gray';
                 if (status === 'SENT FOR SECURITY CHECK IN') color = 'orange';
                 if (status === 'SENT FOR SECURITY RE CHECK IN') color = 'orange';
-                if (status === 'HOD APPROVAL PENDING') color = 'blue';
-                if (status === 'HR APPROVAL PENDING') color = 'blue';
+                if (status === '1ST LEVEL APPROVAL PENDING') color = 'blue';
+                if (status === '2ND LEVEL APPROVAL PENDING') color = 'blue';
+  
 
 
                 const tagStyle: React.CSSProperties = {
@@ -506,7 +507,7 @@ const DCApprovalGrid = () => {
         setPageSize(pagination.pageSize);
     }
 
-    const pendingStatuses = ["SENT FOR APPROVAL", "HOD APPROVAL PENDING", "HR APPROVAL PENDING"];
+    const pendingStatuses = ["SENT FOR APPROVAL", "1ST LEVEL APPROVAL PENDING", "2ND LEVEL APPROVAL PENDING"];
 
     return (
         <Card

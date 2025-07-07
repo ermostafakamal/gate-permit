@@ -614,7 +614,7 @@ console.log(fileList,"fileList")
             form.getFieldValue('returnable'),
             form.getFieldValue('purpose'),
             form.getFieldValue('value'),
-            StatusEnum.HR_APPROVAL_PENDING,
+            StatusEnum.SECOND_LEVEL_APPROVAL_PENDING,
             form.getFieldValue('requestedBy'),
             form.getFieldValue('remarks'),
             form.getFieldValue('createdUser'),
