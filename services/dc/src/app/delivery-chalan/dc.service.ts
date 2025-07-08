@@ -75,6 +75,14 @@ export class DcService {
       // console.log(savedDcEntity,'--save dc entity')
       const savedDcDto: DcDto =
         this.dcAdapter.convertEntityToDto(savedDcEntity);
+
+      let query = `SELECT unit_name AS toUnitName FROM shahi_units WHERE id = ${savedDcDto.addresserNameId}`
+      const result  = await this.dcRepo.query(query)
+      if (result?.[0]) {
+  savedDcDto.toUnitName = result[0].toUnitName;
+}
+
+
       if (savedDcDto) {
         const response = new CommonResponse(
           true,

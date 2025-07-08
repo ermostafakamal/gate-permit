@@ -651,6 +651,7 @@ console.log(fileList,"fileList")
                     }
                 })
             }
+            console.log(',,,,',res.data)
             sendDcMailForGatePass(res.data)
               navigate('/dc-view');
               message.success(res.internalMessage);
@@ -682,6 +683,7 @@ console.log(fileList,"fileList")
     const createdUser =value.createdUser
     const unit = units.find(u=> u.id = value.fromUnitId)
     const formUnit = unit ? unit.unitName : value.fromUnitId;
+    const toUnit = value.toUnitName
     
   const toAddress =value.toAddresser
     dcDetails.to = form.getFieldValue('emailId');
@@ -737,7 +739,7 @@ console.log(fileList,"fileList")
           <p>DC NO: ${dcNo}</p>
           <p>
             Some items moved from Address: ${formUnit} to
-            Address: ${formUnit}
+            Address: ${toUnit}
           </p>
           <p>DC created user name : ${createdUser}</p>
           <p>Purpose of this DC : ${form.getFieldValue('purpose')|| 'Null'}</p>
